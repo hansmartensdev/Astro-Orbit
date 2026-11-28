@@ -4,8 +4,12 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import icon from 'astro-icon';
 import tailwindcss from '@tailwindcss/vite';
-import vercel from '@astrojs/vercel';
 import { readdirSync, readFileSync } from 'node:fs';
+import { resolveDeployTarget } from './integrations/deploy-target.mjs';
+
+// The host: Vercel, Netlify or Cloudflare when the build runs there, a Node
+// server otherwise; DEPLOY_TARGET overrides it (integrations/deploy-target.mjs).
+const target = await resolveDeployTarget();
 
 // Projects still on a placeholder (no picture of their own yet) stay out of
 // the sitemap, and their pages carry noindex ([...slug].astro), so search
@@ -26,10 +30,10 @@ export default defineConfig({
     '/work/[...slug]': '/projects/[...slug]',
   },
 
-  // Static by default; only /api/contact opts out (prerender = false) so the
-  // chat sheet and the contact page have somewhere to send to. The adapter
-  // turns that one route into a Vercel function and leaves the rest as files.
-  adapter: vercel(),
+  // Static by default; only /api/contact and /api/newsletter opt out
+  // (prerender = false). The adapter turns them into a function on the host
+  // and leaves the rest as files.
+  adapter: target.adapter,
 
   // Every page's CSS goes into the page itself (about 33 KiB, compressed far
   // smaller). Five separate stylesheets were blocking the first paint for
