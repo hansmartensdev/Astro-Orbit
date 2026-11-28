@@ -179,7 +179,12 @@ pnpm validate   # lint, check and build
 
 ## Deploying
 
-The theme builds for [Vercel](https://vercel.com). Every page is static, except the contact form's and the newsletter's endpoints, which run as Vercel functions. Set the environment variables above in the Vercel project.
+Every page is static, except the contact form's and the newsletter's endpoints, which run as a function on the host. The build picks its adapter from where it runs (`integrations/deploy-target.mjs`); set `DEPLOY_TARGET` to `vercel`, `netlify`, `cloudflare` or `node` to choose one yourself. Set the environment variables above on the host.
+
+- **[Vercel](https://vercel.com):** import the repository. Vercel is detected; the endpoints run as Vercel functions.
+- **[Netlify](https://www.netlify.com):** import the repository. `netlify.toml` has the build command, the `dist` folder and the headers; the endpoints run as Netlify functions.
+- **[Cloudflare](https://developers.cloudflare.com/workers/):** install the adapter first, `pnpm add @astrojs/cloudflare`, and commit the change. Cloudflare's build is detected; `wrangler.toml` serves the pages as static assets and runs the endpoints as the Worker.
+- **Anything else:** without a host it knows, the build makes a Node server, `node dist/server/entry.mjs`.
 
 ## Where things live
 

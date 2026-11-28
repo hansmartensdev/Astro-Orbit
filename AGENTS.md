@@ -6,7 +6,7 @@ Astro Orbit is a free portfolio and blog theme for Astro, made by Hans Martens a
 
 ## Stack
 
-Astro 7 · Tailwind CSS 4 · TypeScript (strict) · three.js · MDX · Pagefind · Vercel adapter · Node 22.23.4 or later · pnpm 10
+Astro 7 · Tailwind CSS 4 · TypeScript (strict) · three.js · MDX · Pagefind · Vercel, Netlify, Cloudflare or Node adapter (`integrations/deploy-target.mjs`) · Node 22.23.4 or later · pnpm 10
 
 ## Commands
 

@@ -1,8 +1,10 @@
-# Cloudflare Pages configuration
-# This file is used when deploying to Cloudflare Pages with wrangler
+# Cloudflare Workers: the pages as static assets, and the contact and
+# newsletter endpoints as the Worker. Install the adapter first:
+#   pnpm add @astrojs/cloudflare
+# The build detects Cloudflare's CI, or set DEPLOY_TARGET=cloudflare.
+name = "astro-orbit"
+compatibility_date = "2026-11-01"
 
-name = "velocity"
-compatibility_date = "2026-01-31"
-
-[site]
-bucket = "./dist"
+[assets]
+directory = "./dist/client"
+not_found_handling = "404-page"
