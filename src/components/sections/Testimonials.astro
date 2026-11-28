@@ -58,11 +58,9 @@ const quotes = section.quotes.map((q, i) => {
             <blockquote class="tq__text">
               <p>
                 {q.parts ? (
-                  <>
-                    {q.parts[0]}
-                    <em>{q.parts[1]}</em>
-                    {q.parts[2]}
-                  </>
+                  // One line: a line break here would become a space before the
+                  // punctuation after the highlighted words.
+                  <>{q.parts[0]}<em>{q.parts[1]}</em>{q.parts[2]}</>
                 ) : (
                   q.quote
                 )}
