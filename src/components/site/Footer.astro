@@ -69,6 +69,13 @@ import { t } from '@/i18n';
           <a class="footer__legal" href="/privacy">{t.footer.privacy}</a></span
         >
         <span>{footer.tagline}</span>
+        {/* The theme's credit, linking to the theme and its author. */}
+        <span
+          >{t.footer.creditWith}{' '}<a class="footer__legal" href="https://github.com/hansmartensdev/Astro-Orbit">Astro Orbit</a>{' '}{t.footer.creditBy}{' '}<a
+            class="footer__legal"
+            href="https://hansmartens.dev">Hans Martens</a
+          ></span
+        >
       </div>
     </div>
   </footer>
