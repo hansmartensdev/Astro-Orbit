@@ -31,6 +31,9 @@ const en = {
   },
 
   footer: {
+    /** The credit in the small print: "Built with Astro Orbit by Hans Martens". */
+    creditWith: 'Built with',
+    creditBy: 'by',
     label: 'Footer',
     menu: 'Menu',
     social: 'Social',
