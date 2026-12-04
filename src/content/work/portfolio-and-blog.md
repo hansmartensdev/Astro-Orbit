@@ -1,10 +1,9 @@
 ---
-title: "Astro Orbit"
-discipline: "Astro theme"
+title: "Portfolio and blog"
+discipline: "Personal website"
 services: ["Design", "Astro development"]
-description: "A portfolio and blog theme for Astro, with a 3D hero."
+description: "My own portfolio and blog, built with Astro, with a 3D hero."
 year: 2026
-url: "https://orbit.hansmartens.dev"
 feature: "../../assets/work/astro-orbit/laptop-card.webp"
 featureMobile: "../../assets/work/astro-orbit/laptop-hero-mobile.webp"
 pageHero: "../../assets/work/astro-orbit/laptop-hero.webp"
