@@ -10,10 +10,9 @@ import WorkGrid from '@/components/sections/WorkGrid.astro';
 import FeaturedPosts from '@/components/sections/FeaturedPosts.astro';
 import Cta from '@/components/sections/Cta.astro';
 import Services from '@/components/sections/Services.astro';
-import Testimonials from '@/components/sections/Testimonials.astro';
 import { services } from '@/config/services.config';
 import siteConfig from '@/config/site.config';
-import { home, testimonials } from '@/config/theme.config';
+import { home } from '@/config/theme.config';
 ---
 
 <SiteLayout
@@ -34,9 +33,6 @@ import { home, testimonials } from '@/config/theme.config';
   {/* Services: four rows, one open at a time (config/services.config.ts;
       show: false removes them). */}
   {services.show && <Services />}
-  {/* What clients say: one quote at a time (testimonials in
-      config/theme.config.ts; show: false removes it). */}
-  {testimonials.show && <Testimonials />}
   {/* Four posts across the full width: those marked featured: true first,
       then the newest. */}
   <FeaturedPosts count={4} />
