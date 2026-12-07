@@ -152,7 +152,11 @@ import { t } from '@/i18n';
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .footer-stage > footer {
-        animation: footer-rise linear both;
+        /* Longhands: the CSS minifier folds the `animation` shorthand and
+           animation-timeline into one `animation`, which browsers reject. */
+        animation-name: footer-rise;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: --footer;
         animation-range: entry 0% entry 100%;
       }
