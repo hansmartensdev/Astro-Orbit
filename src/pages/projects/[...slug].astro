@@ -5,7 +5,7 @@
  *
  * Built as a run of full-bleed bands rather than a column of sections. The
  * bands take turns on the page ground and the second ground, in light and in
- * dark mode (a zebra, Hans's choice), so each new section shows where it
+ * dark mode (a zebra), so each new section shows where it
  * starts. Light mode has no black grounds; only the footer stays ink.
  *
  * Each band's heading is sticky: it pins while that band's captures scroll past
@@ -199,7 +199,7 @@ import { t, upper } from '@/i18n';
 >
   <article class="case">
     {/* --- hero: full-bleed, viewport tall, type over the picture -------- */}
-    {/* Dark in both modes (hero-ink in global.css, Hans's choice). */}
+    {/* Dark in both modes (hero-ink in global.css). */}
     <header class="case__hero hero-ink">
       {
         hero ? (
@@ -532,7 +532,7 @@ import { t, upper } from '@/i18n';
   }
 
   /* The picture's arrival, the only motion in the hero: the label, title and
-     line above it stand still (Hans's choice). Once the picture has loaded
+     line above it stand still. Once the picture has loaded
      (scripts/motion/case.ts adds .is-in) it is unveiled from the bottom up,
      like a curtain rising, while it settles from slightly larger; its glow
      comes up after. The transition is on the arrived state only, as with
@@ -565,8 +565,8 @@ import { t, upper } from '@/i18n';
 
   /* Type sits on the picture, so the picture is made safe for type rather than
      the type given a box to hide in. The shade is the page ground: light in
-     light mode with dark type, ink in dark mode with light type (Hans's
-     choice: no black grounds in light mode). */
+     light mode with dark type, ink in dark mode with light type (no
+     black grounds in light mode). */
   .case__hero-scrim {
     position: absolute;
     inset: 0;
@@ -832,8 +832,8 @@ import { t, upper } from '@/i18n';
   }
 
   /* --- next project -----------------------------------------------------
-     Two designs on the second ground, taking turns down the portfolio
-     (Hans's choice): the split, with the text on the left and the next
+     Two designs on the second ground, taking turns down the portfolio:
+     the split, with the text on the left and the next
      project's picture filling the right half, and the cinema, with the
      picture across the width and the title large at its foot. */
   .nextup {
@@ -1136,7 +1136,7 @@ import { t, upper } from '@/i18n';
 
   }
 
-  /* Desktop and landscape tablets: the cinema (Hans's choice). The picture
+  /* Desktop and landscape tablets: the cinema. The picture
      fills the whole hero, edge to edge; the title sits large at the bottom
      left over a gradient in the page ground, the line beside it on the right, and the
      facts run along the foot in a strip of frosted glass. The unveil opens
@@ -1209,7 +1209,7 @@ import { t, upper } from '@/i18n';
   }
 
   /* Tablets held upright: the title and the text above, the phone picture
-     below as a rounded card (Hans's choice). Phones keep their own layout. */
+     below as a rounded card. Phones keep their own layout. */
   @media (min-width: 801px) and (max-width: 1100px) and (orientation: portrait) {
     .case__hero:has(.case__hero-img--has-mobile) {
       padding: calc(var(--sw-nav-h, 72px) + 40px) var(--gutter) 0;

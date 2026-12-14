@@ -69,11 +69,11 @@ export const home = {
   statement: {
     label: 'What drives me',
     phrases: [
-      { text: 'Making something' },
-      { text: 'beautifully designed', accent: true },
-      { text: 'and' },
-      { text: 'technically solid', accent: true },
-      { text: '— that’s the work I enjoy most.' },
+      { text: 'Good design is only' },
+      { text: 'half the work', accent: true },
+      { text: '— the other half is a website that' },
+      { text: 'loads fast and keeps working', accent: true },
+      { text: 'long after launch.' },
     ],
     button: 'More about me',
   },
@@ -99,7 +99,7 @@ export const about = {
       { label: 'Based in', value: 'Amsterdam, the Netherlands' },
       { label: 'Websites since', value: '2016' },
       { label: 'Astro since', value: '2021' },
-      { label: 'Builds with', value: 'Claude Code' },
+      { label: 'I build with', value: 'Claude Code' },
     ],
     /** Your photo in the hero: a file in src/assets/about/, imported in
      *  pages/about.astro. Without one, the hero shows your mark on the

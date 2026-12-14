@@ -1050,10 +1050,9 @@ html.js [data-cinema]:not(.is-in) [data-cinema-picture] {
   --orbit-950: #022c22;
 }
 
-/* The heroes keep their dark-mode look in light mode too (Hans's choice:
-   the light versions looked pale): inside a hero the dark mode's tokens
-   apply, outside it the page follows the chosen mode. The values are the
-   .dark ones in themes/southwell.css. */
+/* The heroes keep their dark-mode look in light mode too: inside a hero
+   the dark mode's tokens apply, outside it the page follows the chosen
+   mode. The values are the .dark ones in themes/southwell.css. */
 .hero-ink {
   --hero-accent: var(--orbit-mark-dark);
   --background: var(--ink-950);

@@ -146,7 +146,7 @@ const READ_START = 0.24;
 const READ_END = 0.6;
 /** The card's button comes in over this stretch, while the last quarter
  *  of the words light up, and goes again over the next, just before the
- *  frame folds (--reel-foot, Hans's choice). */
+ *  frame folds (--reel-foot). */
 const FOOT_IN_START = 0.46;
 const FOOT_IN_END = 0.54;
 const FOOT_OUT_START = 0.63;

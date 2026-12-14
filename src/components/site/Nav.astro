@@ -81,10 +81,10 @@ import { t } from '@/i18n';
         home, and a client name that quietly did the same would be a trap. */
     }
     <div class="sw-nav__brand">
-      {/* The name starts with what is on screen, "hm/", so voice control
-          ("click hm") finds the link (WCAG 2.5.3, axe:
+      {/* The name starts with what is on screen, such as "am/", so voice
+          control ("click am") finds the link (WCAG 2.5.3, axe:
           label-content-name-mismatch). The pieces sit flush, with no
-          whitespace between them: spaces made the visible text "h m". */}
+          whitespace between them: spaces would make the visible text "a m". */}
       <a href="/" class="mark" aria-label={t.footer.home(siteConfig.mark, siteConfig.name)}
         >{
           unfurl ? (
@@ -107,7 +107,7 @@ import { t } from '@/i18n';
 
     <div class="sw-nav__actions">
       {!darkOnly && <ThemeToggle />}
-      {/* A home icon beside Menu, in the bar's text colour (Hans's choice). */}
+      {/* A home icon beside Menu, in the bar's text colour. */}
       <a
         class="sw-nav__home"
         href="/"
@@ -492,9 +492,9 @@ import { t } from '@/i18n';
   }
 
   /* In dark mode, the same order as in light: the sheet lighter than the
-     veil under it (Hans's choice). The sheet lifts two steps off the ink
-     page and the veil goes deep grey, where it used to wash the
-     dark page lighter than the sheet. The wave reads the fill's colour
+     veil under it. The sheet lifts two steps off the ink page and the
+     veil goes deep grey, so it never washes the dark page lighter than
+     the sheet. The wave reads the fill's colour
      each time the menu opens (scripts/menu-edge.ts). */
   :global(.dark) .sw-menu:not(.invert-section) {
     --menu-sheet: var(--ink-800);

@@ -151,7 +151,7 @@
   --hero-headline-pull-sm: -0.4em;
   /* Leading of the two-line hero headline on desktop and tablet (phones
      have their own in Hero.astro). 0.95 keeps the p of "developer" clear of
-     the f of "beautiful" below it, which touched at 0.88 (Hans's choice). */
+     the f of "beautiful" below it, which touch at 0.88. */
   --hero-leading: 0.95;
 
   --display-em-style: normal;
@@ -238,9 +238,8 @@
   /* The brand colour on the dark page: shades with enough contrast on ink
      (lib/brand.ts). For the default violet these are the designed ones. */
   --hero-accent: var(--orbit-mark-dark);
-  /* Text in dark mode: neutral greys, like the dark backgrounds (Hans's
-     choice). The first three keep the brightness of the cool ice greys they
-     replace; the faintest is lifted to 4.5:1 on the footer as well. */
+  /* Text in dark mode: neutral greys, like the dark backgrounds.
+     The faintest is lifted to 4.5:1 on the footer as well. */
   --text-dark-1: #f1f1f1;
   --text-dark-2: #d1d1d1;
   --text-dark-3: #bababa;
