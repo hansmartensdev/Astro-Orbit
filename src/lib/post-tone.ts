@@ -1,5 +1,5 @@
 /**
- * A blog post's colour, by its category (Hans's choice): Performance posts
+ * A blog post's colour, by its category: Performance posts
  * are emerald, every other post the brand violet. Violet stays the site's
  * colour; the second one only colours a post's card art, its hero and its
  * share cover, so the blog gets some variety and a new post picks up its

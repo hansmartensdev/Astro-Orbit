@@ -3,10 +3,10 @@
  * Contact page
  * URL: /contact
  *
- * In the style of the project, blog and About pages (Hans's choice): the
- * shared cinema hero (site/CinemaHero.astro) with a mail icon and the ways
- * to reach me in its strip, then the form in the card with the violet glow (Hans's earlier choice),
- * on the second ground. Velocity's form and /api/contact endpoint; the
+ * In the style of the project, blog and About pages: the shared cinema
+ * hero (site/CinemaHero.astro) with a mail icon and the ways to reach me
+ * in its strip, then the form in the card with the violet glow, on the
+ * second ground. Velocity's form and /api/contact endpoint; the
  * submit handler is carried over unchanged.
  */
 import SiteLayout from '@/layouts/SiteLayout.astro';
@@ -93,7 +93,7 @@ import { t, upper } from '@/i18n';
 <style>
   /* --- the form -------------------------------------------------------- */
   /* The hero is lower here, and the card starts close under it, so the
-     form shows on the first screen (Hans's choice). */
+     form shows on the first screen. */
   .ct {
     padding-block: clamp(48px, 5vw, 72px) clamp(88px, 11vw, 160px);
     background: var(--background-secondary);
@@ -135,7 +135,7 @@ import { t, upper } from '@/i18n';
   }
 
   /* Dark mode: a thin violet edge and a short glow round the card, close
-     enough to show no rings (Hans's choice). */
+     enough to show no rings. */
   :global(.dark) .ct__card {
     box-shadow:
       0 0 0 1px color-mix(in srgb, var(--orbit-fill) 35%, transparent),

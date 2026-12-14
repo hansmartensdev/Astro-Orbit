@@ -199,7 +199,7 @@ import { t } from '@/i18n';
      bottom edge. The 3D panel takes all the height they leave, starting
      just under the header on every screen (up to 75% of it, for very tall
      windows): on a 1440x900 screen about 60%, on a short laptop a little
-     less (Hans's choice). Phones keep their own sizing. */
+     less. Phones keep their own sizing. */
   @media (min-width: 701px) {
     .hero {
       height: 100svh;
@@ -265,13 +265,13 @@ import { t } from '@/i18n';
     font-size: max(7.7cqi, min(calc((100vw - 56px) / 9), 64px));
   }
 
-  /* The promise in the brand violet: the two words that say what Hans
-     builds. Large text, so this violet passes contrast comfortably. */
+  /* The promise in the brand violet: the two words that say what the
+     owner builds. Large text, so this violet passes contrast comfortably. */
   .hero__accent {
     color: var(--hero-accent, var(--orbit-600));
   }
 
-  /* A step lighter on the dark page (Hans's choice): violet-500. */
+  /* A step lighter on the dark page: violet-500. */
   :global(.dark) .hero__accent {
     color: var(--orbit-on-dark);
   }
@@ -280,7 +280,7 @@ import { t } from '@/i18n';
     text-wrap: balance;
   }
 
-  /* Phones: larger (Hans's choice). "an astro developer" fills about 97%
+  /* Phones: larger. "an astro developer" fills about 97%
      of the row instead of 90%: 42px on a 393px iPhone, 33px at 320. */
   @media (max-width: 700px) {
     .hero__headline {

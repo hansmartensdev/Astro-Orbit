@@ -116,7 +116,7 @@ import { signOff } from '@/config/theme.config';
     font-size: clamp(240px, 36vw, 560px);
     line-height: 1;
     /* The template's own watermark: the text colour at 6%, so it is
-       neutral in both modes (Hans's choice; it was a violet gradient). */
+       neutral in both modes. */
     color: var(--color-foreground);
     opacity: 0.06;
     transform: translate(-50%, -50%);
@@ -131,8 +131,7 @@ import { signOff } from '@/config/theme.config';
 
   /* Dark mode. The service-card tokens the field borrows go blue-grey on
      ink, and their heavy grain turns into grey static there. On ink the
-     field is left out: the sign-off sits on the plain neutral page (Hans's
-     choice; it had a violet glow at the lower left). */
+     field is left out: the sign-off sits on the plain neutral page. */
   :global(.dark) .cta__field {
     background-image: none;
   }
