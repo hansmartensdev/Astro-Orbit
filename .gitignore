@@ -50,8 +50,9 @@ test-results/
 # Pagefind
 public/pagefind/
 
-# Claude Code
-.claude/
+# Claude Code: local settings stay out; the skills are part of the theme
+.claude/*
+!.claude/skills/
 
 
 # npm lockfile (pnpm only)

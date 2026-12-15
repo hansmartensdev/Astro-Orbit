@@ -1,5 +1,5 @@
 import { t } from '@/i18n';
-import { home, about, pages } from '@/config/theme.config';
+import { home, about, pages, showcase } from '@/config/theme.config';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import sharp from 'sharp';
@@ -18,6 +18,13 @@ const STATIC_PAGES = [
   { slug: 'projects', title: t.projects.title, description: pages.projects.blurb },
   { slug: 'blog', title: t.blog.title, description: pages.blog.blurb },
   { slug: 'contact', title: pages.contact.title, description: pages.contact.blurb },
+  { slug: 'privacy', title: t.privacy.title, description: t.privacy.description },
+  { slug: 'newsletter', title: t.newsletter.confirmTitle, description: t.newsletter.metaDescription },
+  { slug: '404', title: t.notFound.title, description: t.notFound.description },
+  // The components page, while it's on (theme.config.ts → showcase).
+  ...(showcase || import.meta.env.DEV
+    ? [{ slug: 'components', title: 'Components', description: 'The design-system components in Astro Orbit, each one live with its code.' }]
+    : []),
 ];
 
 export const getStaticPaths: GetStaticPaths = async () => {
