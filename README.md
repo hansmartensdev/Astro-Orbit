@@ -37,6 +37,7 @@
   - [The newsletter](#the-newsletter)
   - [WhatsApp](#whatsapp)
 - [Working with AI assistants](#working-with-ai-assistants)
+  - [Working with Claude Code](#working-with-claude-code)
 - [Commands](#commands)
 - [Deploying](#deploying)
 - [Where things live](#where-things-live)
@@ -56,7 +57,7 @@ The theme opens in dark mode, and visitors can switch to light mode with the but
 
 ## What's in it
 
-- **Homepage:** the 3D hero, the droplet's track and its card, your latest six projects, your services in rows that open one at a time, quotes from clients, your latest four posts, and a sign-off with a contact button. The services are in `src/config/services.config.ts`; the quotes in `theme.config.ts`. `show: false` takes either off the homepage.
+- **Homepage:** the 3D hero, the droplet's track and its card, your latest six projects, your services in rows that open one at a time, your latest four posts, and a sign-off with a contact button. The services are in `src/config/services.config.ts`; `show: false` there takes them off the homepage.
 - **About page:** a hero with your photo or your mark, your facts, the years of your work (they count up as they come into view), a few words on how you work, recent projects and the tools you use.
 - **Projects:** a page for each project, with a hero picture, sections of text beside pictures or videos, the stack, and the next project at the foot in one of two designs.
 - **Blog:** posts in Markdown or MDX, with a table of contents, search (Pagefind), a category filter, related posts and a reading time. Each post gets a card picture with an icon and a short phrase, made at build time, so posts don't need images. Posts in the Performance category are emerald, the others the brand colour.
@@ -165,6 +166,27 @@ Put a WhatsApp link (`https://wa.me/<your number>`) in `whatsapp` in `site.confi
 
 `AGENTS.md` tells AI coding assistants (Claude Code, Codex, Cursor, Copilot) where everything is and which rules keep a change in line with the theme. `CLAUDE.md` points Claude Code to it. Ask your assistant to read it first.
 
+### Working with Claude Code
+
+The theme comes with a kit for Claude Code and other assistants:
+
+- **Seven skills** in `.agents/skills/`, with the same copy in `.claude/skills/`, where Claude Code finds them by itself. Each walks through a task step by step and ends with the checks to run and what to look at:
+
+  | Skill | For |
+  |-------|-----|
+  | `start-site` | Make the site yours: replace the demo's Alex Morgan everywhere with your own name, texts, projects and posts |
+  | `add-content` | Write a post, or add a project with its pictures |
+  | `add-locale` | Switch to another language, or add one the theme doesn't have |
+  | `rebrand` | Change the brand colour, the mark and favicon, or the name |
+  | `connect-forms` | Make the contact form and the newsletter send through Resend |
+  | `add-page` | Add a page, with its hero, its sections, its words in every language and its links in the menu and footer |
+  | `add-component` | Use one of the components that come with the theme, or add one of your own |
+
+- **A check**, `pnpm check:agent`, run after `pnpm build`. It looks through the built pages for broken links, pages with more than one main heading, labels missing from a dictionary and inline event handlers, which fail it, and through the source for what's still the demo's or still to do, which it lists as warnings. Each finding names the file, the rule and the fix.
+- **A list of the components**, `.agents/components.md`, made from `component-registry.json` by `pnpm generate:components`.
+
+Ask in plain words, such as "Make this site mine: I'm Jane Doe, a designer in Leeds" or "Add a post about my new project". Claude Code picks the skill that fits. The skills tell it to ask you for the facts it needs rather than make them up, and to leave a `TODO` where one is still missing, which `pnpm check:agent` lists until it's filled in.
+
 ## Commands
 
 ```bash
@@ -174,7 +196,8 @@ pnpm preview    # serve the build (search only works here, not in dev)
 pnpm check      # Astro and TypeScript diagnostics
 pnpm lint       # ESLint
 pnpm test       # unit tests: languages, the newsletter link
-pnpm validate   # lint, check and build
+pnpm validate   # lint, check, build and check:agent
+pnpm check:agent # after a build: broken links, headings, labels, demo details left
 ```
 
 ## Deploying

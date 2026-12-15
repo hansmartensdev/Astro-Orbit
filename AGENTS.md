@@ -18,9 +18,42 @@ Astro 7 · Tailwind CSS 4 · TypeScript (strict) · three.js · MDX · Pagefind 
 | `pnpm check` | Astro and TypeScript diagnostics |
 | `pnpm lint` | ESLint |
 | `pnpm test` | Unit tests in `tests/`: the dictionaries, dates, post folders, the newsletter link |
-| `pnpm validate` | Lint, check and build |
+| `pnpm validate` | Lint, check, build and `check:agent` |
+| `pnpm check:agent` | After a build: the check below |
+| `pnpm generate:components` | Writes `.agents/components.md` from `component-registry.json` |
 
-Before you say a change is done, run `pnpm lint`, `pnpm check`, `pnpm test` and `pnpm build`; all must pass. For a visual change, look at the page on a desktop and a phone width, in dark and in light mode.
+Before you say a change is done, run `pnpm lint`, `pnpm check`, `pnpm test`, `pnpm build` and `pnpm check:agent`; all must pass. For a visual change, look at the page on a desktop and a phone width, in dark and in light mode.
+
+## Skills and the check
+
+Step-by-step skills for the common tasks are in `.agents/skills/`, with the same copy in `.claude/skills/` for Claude Code. If your tool doesn't load skills by itself, read the matching `SKILL.md` before you start.
+
+| Skill | For |
+|-------|-----|
+| `start-site` | Setting the site up for its owner: replacing the demo person, Alex Morgan, everywhere, without inventing facts |
+| `add-content` | A blog post, or a project with its pictures |
+| `add-locale` | Switching to another language, or adding one the theme doesn't have |
+| `rebrand` | The brand colour, the mark and favicon, the owner's name |
+| `connect-forms` | The contact form and the newsletter through Resend |
+| `add-page` | A new page: its hero, sections, words in every dictionary, menu and footer links, share image and `llms.txt` line |
+| `add-component` | Using a Velocity component, or adding one of the site's own, and the `/components` page |
+
+`.agents/components.md` lists the design-system components in `component-registry.json`, with their descriptions and examples: read it before building something new.
+
+`pnpm check:agent` (`scripts/check-agent.mjs`) reads the built pages in `dist/client` (or `dist`) and the source, and prints each finding with the file, the rule and the fix. Errors fail it:
+
+- `links/broken`: a link, picture or script to a page or file of the site that isn't in the build, or to a `#anchor` that isn't on the page.
+- `a11y/one-h1`: a page with more than one `<h1>`.
+- `i18n/raw-key`: a label key such as `a11y.close` shown as text, because the dictionaries' `ui` section has no line for it.
+- `html/inline-handler`: an `onclick=` or other `on…=` attribute. Add the listener in the component's `<script>` instead.
+
+Warnings don't fail it, but tell the owner about them:
+
+- `identity/demo`: the demo's Alex Morgan, `am/` or `hello@example.com` still in `site.config.ts`, `theme.config.ts`, the author file, the favicon or the contact form's fallback addresses in `astro.config.mjs`.
+- `content/todo`: a `TODO` or `[[placeholder: …]]` marker in `src/`, a fact still to come from the owner.
+- `content/no-picture`: a project without a picture of its own.
+
+The live examples on `/components` are left out of the heading and link checks: they show each component as it is.
 
 ## Where things live
 
@@ -51,6 +84,8 @@ Before you say a change is done, run `pnpm lint`, `pnpm check`, `pnpm test` and 
 | `src/scripts/gpu.ts` | Decides whether the 3D scenes may run. |
 | `src/styles/themes/southwell.css` | Colour and type tokens, light and dark. |
 | `src/pages/api/contact.ts`, `src/pages/api/newsletter.ts` | The contact form and the newsletter signup (Resend). |
+| `.agents/skills/`, `.claude/skills/` | The skills for AI assistants (see above). |
+| `scripts/check-agent.mjs`, `scripts/generate-components.mjs` | The check, and the script that writes `.agents/components.md`. |
 
 ## Rules
 
