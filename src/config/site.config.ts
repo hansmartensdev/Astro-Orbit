@@ -62,7 +62,7 @@ const siteConfig: SiteConfig = {
   // Demo details: the fictive designer Alex Morgan. Put your own here.
   name: 'Alex Morgan',
   description:
-    'Alex Morgan is an Astro developer in Amsterdam, the Netherlands, building fast & beautiful websites.',
+    'Alex Morgan is an Astro developer in Bristol, England, building fast & beautiful websites.',
   url: SITE_URL || 'https://orbit.hansmartens.dev',
   ogImage: '/og-default.png',
   author: 'Alex Morgan',
@@ -71,7 +71,7 @@ const siteConfig: SiteConfig = {
   // A wa.me link (https://wa.me/<number>) shows a WhatsApp button on the
   // contact page, in the sign-off and in the footer; empty hides them.
   whatsapp: '',
-  location: 'Amsterdam, the Netherlands',
+  location: 'Bristol, England',
   mark: 'am/',
   // TODO: add the street address to promote Organization schema to
   // LocalBusiness. Deliberately absent rather than guessed — a wrong postal
