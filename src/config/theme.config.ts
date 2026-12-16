@@ -49,7 +49,7 @@ export const showcase: boolean = true;
 /** Homepage. */
 export const home = {
   /** The page title in the browser tab and in search results. */
-  title: 'Astro Developer in Amsterdam',
+  title: 'Astro Developer in Bristol',
   hero: {
     /** The headline's first line. */
     line1: 'An Astro developer',
@@ -57,7 +57,7 @@ export const home = {
      *  and after it. */
     line2: { before: 'building', accent: 'beautiful', after: 'websites.' },
     intro:
-      "I'm Alex Morgan, an Astro developer in Amsterdam. I design and build fast, accessible websites for small businesses and independent makers.",
+      "I'm Alex Morgan, an Astro developer in Bristol. I design and build fast, accessible websites for small businesses and independent makers.",
   },
   /** The section the droplet lands in. */
   reel: {
@@ -89,14 +89,14 @@ export const home = {
 
 /** The About page. */
 export const about = {
-  description: 'About Alex Morgan, an Astro developer in Amsterdam, the Netherlands.',
+  description: 'About Alex Morgan, an Astro developer in Bristol, England.',
   hero: {
     title: 'Alex Morgan',
     intro:
-      "I'm Alex Morgan, an Astro developer in Amsterdam. I design and build websites for small businesses and independent makers.",
+      "I'm Alex Morgan, an Astro developer in Bristol. I design and build websites for small businesses and independent makers.",
     /** The facts in the strip at the foot of the hero, up to four. */
     facts: [
-      { label: 'Based in', value: 'Amsterdam, the Netherlands' },
+      { label: 'Based in', value: 'Bristol, England' },
       { label: 'Websites since', value: '2016' },
       { label: 'Astro since', value: '2021' },
       { label: 'I build with', value: 'Claude Code' },
@@ -113,7 +113,7 @@ export const about = {
     items: [
       {
         year: 'Studies',
-        text: 'I studied graphic design in Amsterdam, then designed logos, posters and packaging at a small studio.',
+        text: 'I studied graphic design in Bristol, then designed logos, posters and packaging at a small studio.',
       },
       { year: '2016', text: 'A friend asked me for a website for her bakery. I built it myself, and I’ve been building websites ever since.' },
       { year: '2021', text: 'I moved to Astro, because the websites I built had to load fast on a phone.' },
@@ -143,7 +143,7 @@ export const about = {
 /** The page intros. */
 export const pages = {
   projects: {
-    description: 'Websites by Alex Morgan, Astro developer in Amsterdam.',
+    description: 'Websites by Alex Morgan, Astro developer in Bristol.',
     blurb: 'A selection of websites I have designed and built.',
     /** Under "Client" in a project's facts, for a project without a
      *  `client`: your own work, such as a free theme. Empty ('') leaves
@@ -155,7 +155,7 @@ export const pages = {
     blurb: 'Notes on Astro, design and web performance: what I work on, and what I learn.',
   },
   contact: {
-    description: 'Get in touch with Alex Morgan, Astro developer in Amsterdam.',
+    description: 'Get in touch with Alex Morgan, Astro developer in Bristol.',
     /** The page title; the accent word is set in the accent colour. */
     title: 'Let’s talk Astro',
     accent: 'Astro',

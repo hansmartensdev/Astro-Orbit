@@ -1,7 +1,7 @@
 ---
 title: "Compile"
 discipline: "Conference website"
-description: "The website for a two-day conference for web developers in Amsterdam."
+description: "The website for a two-day conference for web developers in Bristol."
 client: "Compile Conference"
 year: 2026
 services: ["Design", "Astro development"]
