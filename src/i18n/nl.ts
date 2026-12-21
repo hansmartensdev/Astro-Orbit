@@ -30,6 +30,7 @@ const nl: Dictionary = {
     /** The credit in the small print: "Gemaakt met Astro Orbit door Hans Martens". */
     creditWith: 'Gemaakt met',
     creditBy: 'door',
+    photoFrom: 'Foto van',
     label: 'Footer',
     menu: 'Menu',
     social: 'Sociaal',

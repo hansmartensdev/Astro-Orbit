@@ -104,7 +104,7 @@ export const about = {
     /** Your photo in the hero: a file in src/assets/about/, imported in
      *  pages/about.astro. Without one, the hero shows your mark on the
      *  violet grid. */
-    photoAlt: '',
+    photoAlt: 'Alex Morgan smiling at a desk with an open laptop, in a room with a brick wall, shelves and plants.',
   },
   /** The years. A year made of digits counts up as it comes into view. */
   timeline: {
@@ -182,4 +182,8 @@ export const newsletter = {
 /** The line beside the copyright in the footer. */
 export const footer = {
   tagline: 'Building beautiful & fast websites',
+  /** Where the photo on the About page comes from, shown in the footer after
+   *  the theme's credit as "Photo from …", linked to `url`. The demo's photo
+   *  is from Unsplash. Set it to null once the photo is your own. */
+  photoCredit: { name: 'unsplash.com', url: 'https://unsplash.com/' } as { name: string; url: string } | null,
 };

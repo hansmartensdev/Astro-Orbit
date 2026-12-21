@@ -30,6 +30,7 @@ const es: Dictionary = {
     /** The credit in the small print: "Hecho con Astro Orbit de Hans Martens". */
     creditWith: 'Hecho con',
     creditBy: 'de',
+    photoFrom: 'Foto de',
     label: 'Pie de página',
     menu: 'Menú',
     social: 'Redes',

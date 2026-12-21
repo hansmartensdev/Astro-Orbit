@@ -284,6 +284,18 @@ import { upper } from '@/i18n';
     background: linear-gradient(to bottom, rgb(12 10 20 / 0.55), rgb(12 10 20 / 0) 26%);
   }
 
+  /* A wide photo on a wide screen runs behind the text on the left: a soft
+     shade from the left keeps the small label and the title readable over
+     a bright part of the photo (4.5:1 for the label), and leaves the right,
+     where a person usually is, as it is. */
+  @media (min-width: 801px) and (orientation: landscape), (min-width: 1101px) {
+    .cin:not(.cin--portrait) .cin__picture--photo::after {
+      background:
+        linear-gradient(to right, rgb(12 10 20 / 0.6), rgb(12 10 20 / 0.25) 38%, rgb(12 10 20 / 0) 60%),
+        linear-gradient(to bottom, rgb(12 10 20 / 0.55), rgb(12 10 20 / 0) 26%);
+    }
+  }
+
   /* A portrait photo on a wide screen: on the right, full height, fading
      into the violet grid on its left; the text keeps to the left. */
   @media (min-width: 801px) and (orientation: landscape), (min-width: 1101px) {

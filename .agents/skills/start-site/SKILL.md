@@ -63,7 +63,7 @@ Then the other settings with the owner's facts:
 ## 5. The author, the photo and the favicon
 
 - Rename `src/content/authors/alex-morgan.json` after the owner and put their name, bio and links in it.
-- A photo for the About page goes in `src/assets/about/`; import it in `src/pages/about.astro` (the comment there shows how) and describe it in `about.hero.photoAlt`.
+- A photo for the About page goes in `src/assets/about/`; import it in `src/pages/about.astro` in place of the demo's stock photo, `alex-morgan.jpg` (the comment there shows how), and describe it in `about.hero.photoAlt`. Then set `footer.photoCredit` in `theme.config.ts` to `null`: the footer's "Photo from unsplash.com" is the demo photo's credit. Without a photo of their own, set `portrait` to `undefined` and the hero shows the mark.
 - `public/favicon.svg` draws the demo's `am/` as text: put the owner's mark in it, or their own drawn favicon.
 
 ## 6. Projects and posts

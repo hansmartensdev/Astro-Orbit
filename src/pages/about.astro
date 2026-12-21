@@ -24,8 +24,11 @@ import { about } from '@/config/theme.config';
 // Your photo for the hero: put it in src/assets/about/ and import it here,
 // e.g. `import portrait from '@/assets/about/me.jpg';`, then set
 // `const portrait = …` and about.hero.photoAlt in theme.config.ts. Without
-// one, the hero shows your mark on the violet grid.
-const portrait: ImageMetadata | undefined = undefined;
+// one (`undefined`), the hero shows your mark on the violet grid. The demo's
+// is a stock photo from Unsplash, credited in the footer
+// (footer.photoCredit in theme.config.ts).
+import demoPortrait from '@/assets/about/alex-morgan.jpg';
+const portrait: ImageMetadata | undefined = demoPortrait;
 
 // The projects with a picture, in portfolio order: the placeholders have
 // none, so they stay out.

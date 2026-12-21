@@ -106,7 +106,7 @@ The demo is filled in for a fictive designer, Alex Morgan. Two files make it you
 
 Then:
 
-1. **Your photo on the About page:** put it in `src/assets/about/` and import it at the top of `src/pages/about.astro` (the comment there shows how). Without one, the hero shows your mark.
+1. **Your photo on the About page:** the demo's is a stock photo from Unsplash (`src/assets/about/alex-morgan.jpg`), credited in the footer. Put yours in `src/assets/about/` and import it at the top of `src/pages/about.astro` (the comment there shows how), describe it in `about.hero.photoAlt` and set `footer.photoCredit` in `src/config/theme.config.ts` to `null`. Without a photo, the hero shows your mark.
 2. **Your posts** go in `src/content/blog/<language>/`: `en/` for an English site. The post *Writing posts and adding projects* lists every field.
 3. **Your projects** go in `src/content/work/`, with their pictures in `src/assets/work/`. A project without a picture stays out of the sitemap until it has one.
 4. **The footer's links** are in `src/config/footer.config.ts`, the menu in `src/config/nav.config.ts`.

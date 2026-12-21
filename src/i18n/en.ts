@@ -34,6 +34,8 @@ const en = {
     /** The credit in the small print: "Built with Astro Orbit by Hans Martens". */
     creditWith: 'Built with',
     creditBy: 'by',
+    /** Before the photo's source in the footer: "Photo from unsplash.com". */
+    photoFrom: 'Photo from',
     label: 'Footer',
     menu: 'Menu',
     social: 'Social',
