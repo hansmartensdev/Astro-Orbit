@@ -72,7 +72,7 @@ import { t } from '@/i18n';
         {/* The theme's credit: the theme links to its repository; the
             author's name is plain text, so the demo links to no person. */}
         <span
-          >{t.footer.creditWith}{' '}<a class="footer__legal" href="https://github.com/hansmartensdev/Astro-Orbit">Astro Orbit</a>{' '}{t.footer.creditBy}{' '}Hans Martens</span
+          >{t.footer.creditWith}{' '}<a class="footer__legal" href="https://github.com/hansmartensdev/Astro-Orbit">Astro Orbit</a>{' '}{t.footer.creditBy}{' '}Hans Martens{footer.photoCredit && <>{' '}· {t.footer.photoFrom}{' '}<a class="footer__legal" href={footer.photoCredit.url}>{footer.photoCredit.name}</a></>}</span
         >
       </div>
     </div>

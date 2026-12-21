@@ -131,6 +131,7 @@ The live examples on `/components` are left out of the heading and link checks: 
 - Pages are static. Only `src/pages/api/contact.ts` and `src/pages/api/newsletter.ts` run on the server (`prerender = false`). Don't add `output: 'server'`.
 - The newsletter is double opt-in: an address goes on the list only after its owner clicks the link in the confirmation email. Keep it that way, and keep the privacy pages in step with what the endpoint does.
 - Pictures go through `astro:assets` from `src/assets/`, not as plain `<img>` from `public/`.
+- The About hero shows the demo's photo, a stock photo from Unsplash (`src/assets/about/alex-morgan.jpg`, `portrait` in `src/pages/about.astro`, described by `about.hero.photoAlt`), credited in the footer after the theme's credit as "Photo from unsplash.com", linked to Unsplash (`footer.photoCredit` in `theme.config.ts`, "Photo from" in the dictionaries). On the owner's site, replace the photo and set `photoCredit` to `null`; without a photo, `portrait` is `undefined` and the hero shows the mark.
 - In the content schema, `z` comes from `astro/zod`. Imports use the `@/` alias for `src/`.
 
 ### Keep

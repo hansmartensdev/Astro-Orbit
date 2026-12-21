@@ -34,6 +34,7 @@ const fr: Dictionary = {
     /** The credit in the small print: "Réalisé avec Astro Orbit par Hans Martens". */
     creditWith: 'Réalisé avec',
     creditBy: 'par',
+    photoFrom: 'Photo de',
     label: 'Pied de page',
     menu: 'Menu',
     social: 'Réseaux',
