@@ -15,6 +15,9 @@
  *
  * On a phone the section is about one screen: four titles, with the open
  * row's text under it.
+ *
+ * The script keeps an opened row's title in its place on the screen while
+ * the row above it closes, then scrolls its text into view if needed.
  */
 import SectionHead from './SectionHead.astro';
 import { lucideBody } from '@/lib/og';
@@ -83,6 +86,71 @@ const plus = lucideBody('plus');
     }
   </div>
 </section>
+
+<script>
+  /** Opening a row closes the open one. When that row is above it, its text
+   *  folds away and would pull the row just opened up the screen, out of
+   *  sight. So the opened row's title stays where it was while the other row
+   *  closes; then, if the opened text runs below the screen, the page scrolls
+   *  just far enough to show it, never taking the title under the header. */
+  const HOLD_MS = 500;
+
+  function headerBottom() {
+    const r = document.querySelector('.sw-nav')?.getBoundingClientRect();
+    return r && r.bottom > 0 ? r.bottom : 0;
+  }
+
+  function reveal(row: HTMLDetailsElement, summary: HTMLElement) {
+    const room = window.innerHeight - 16;
+    const below = row.getBoundingClientRect().bottom - room;
+    const maxUp = summary.getBoundingClientRect().top - headerBottom() - 16;
+    const by = Math.min(below, maxUp);
+    if (by <= 0) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({ top: by, behavior: still ? 'instant' : 'smooth' });
+  }
+
+  function hold(row: HTMLDetailsElement, summary: HTMLElement) {
+    const top = summary.getBoundingClientRect().top;
+    const start = performance.now();
+    // A visitor who scrolls meanwhile takes over.
+    let stop = false;
+    const quit = () => {
+      stop = true;
+    };
+    window.addEventListener('wheel', quit, { once: true, passive: true });
+    window.addEventListener('touchstart', quit, { once: true, passive: true });
+    const step = (now: number) => {
+      if (stop) return;
+      const moved = summary.getBoundingClientRect().top - top;
+      if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: 'instant' });
+      if (now - start < HOLD_MS) {
+        requestAnimationFrame(step);
+        return;
+      }
+      window.removeEventListener('wheel', quit);
+      window.removeEventListener('touchstart', quit);
+      if (row.open) reveal(row, summary);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function initServices() {
+    for (const list of document.querySelectorAll<HTMLElement>('.svc__list')) {
+      if (list.dataset.svcInit) continue;
+      list.dataset.svcInit = 'true';
+      // The click comes before the browser opens the row, so the title's
+      // place is read before anything moves.
+      list.addEventListener('click', (event) => {
+        const summary = (event.target as Element).closest<HTMLElement>('.svc__sum');
+        if (!summary) return;
+        hold(summary.parentElement as HTMLDetailsElement, summary);
+      });
+    }
+  }
+  initServices();
+  document.addEventListener('astro:after-swap', initServices);
+</script>
 
 <style>
   .svc {
