@@ -1,26 +1,33 @@
 ---
 /**
- * Components
- * URL: /components
+ * Components: /components
  *
- * Every design-system component that comes with the theme, live, with its
- * description and example from component-registry.json.
+ * All 70 components that come with Astro Orbit, live: the design-system
+ * components, the patterns and the parts each page is built from, each with
+ * its description and example from component-registry.json (Specimen), then
+ * the page sections. A search by name and links to the groups sit under the
+ * heading; on a laptop an index beside the page lists every component and
+ * lights up the one in view. Page parts that hold a page's <h1> are shown
+ * with an <h2> (headingLevel), as this page has its own.
  *
  * The page is for the theme's demo (theme.config: showcase) and for `pnpm dev`:
  * a site with showcase = false publishes no /components, and its owner still
  * sees the page while building. That's why this is a route that makes the
  * page only then, rather than src/pages/components.astro.
  *
- * Like Velocity's components page, its own text is English in every site
- * language: it's for developers, and the names and descriptions come from
- * the registry in English. The components on it use the site's language for
- * their own labels.
+ * Its own text is English in every site language: it's for developers, and
+ * the names and descriptions come from the registry in English. The
+ * components on it use the site's language for their own labels.
+ * The groups and their order are in src/lib/showcase.ts.
  */
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import SectionHead from '@/components/sections/SectionHead.astro';
 import Specimen from '@/components/site/Specimen.astro';
+import registry from '../../component-registry.json';
 import { showcase } from '@/config/theme.config';
+import siteConfig from '@/config/site.config';
 import { showcaseGroups, showcaseCount } from '@/lib/showcase';
+
 // Form
 import Button from '@/components/ui/form/Button/Button.astro';
 import Input from '@/components/ui/form/Input/Input.astro';
@@ -72,15 +79,49 @@ import SearchInput from '@/components/patterns/SearchInput.astro';
 import PasswordInput from '@/components/patterns/PasswordInput.astro';
 import StatCard from '@/components/patterns/StatCard.astro';
 import EmptyState from '@/components/patterns/EmptyState.astro';
-import PageHeader from '@/components/patterns/PageHeader.astro';
 import MediaSlot from '@/components/patterns/MediaSlot.astro';
+import ContactForm from '@/components/patterns/ContactForm.astro';
+import NewsletterForm from '@/components/patterns/NewsletterForm.astro';
+import PatternSection from '@/components/patterns/Section.astro';
+// Page parts
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Logo from '@/components/ui/marketing/Logo/Logo.astro';
+import Hero from '@/components/hero/Hero.astro';
+import PageHeader from '@/components/patterns/PageHeader.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import ConsentBanner from '@/components/ui/overlay/ConsentBanner/ConsentBanner.astro';
+// Sections
+import Band from '@/components/blocks/Band.astro';
+import PageHero from '@/components/blocks/PageHero.astro';
+import CtaBand from '@/components/blocks/CtaBand.astro';
+import Faq from '@/components/blocks/Faq.astro';
+import Hours from '@/components/blocks/Hours.astro';
+import Steps from '@/components/blocks/Steps.astro';
+import Testimonials from '@/components/blocks/Testimonials.astro';
+import FeatureGrid from '@/components/blocks/FeatureGrid.astro';
+import FeatureSplit from '@/components/blocks/FeatureSplit.astro';
+import StatsBand from '@/components/blocks/StatsBand.astro';
+import Pricing from '@/components/blocks/Pricing.astro';
+import LogoCloud from '@/components/blocks/LogoCloud.astro';
+import ContactSection from '@/components/blocks/ContactSection.astro';
+import Timeline from '@/components/blocks/Timeline.astro';
+import Team from '@/components/blocks/Team.astro';
 
 export function getStaticPaths() {
   return showcase || import.meta.env.DEV ? [{ params: { showcase: 'components' } }] : [];
 }
 
+// LogoCloud's example: wordmarks drawn as SVG, so the demo ships no logo files.
+const wordmark = (name: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${name.length * 15 + 8}' height='40'><text x='4' y='28' font-family='Arial, sans-serif' font-size='24' font-weight='700' fill='#71717a'>${name}</text></svg>`)}`;
+const demoLogos = ['Northline', 'Oakhaven', 'Plinth', 'Meridian Health'].map((name) => ({ name, src: wordmark(name) }));
+
 const groups = showcaseGroups;
 const count = showcaseCount;
+// Each group's components by name, for the index beside the page.
+const names = registry.components as unknown as Record<string, { name: string }>;
+const index = groups.map((g) => ({ ...g, items: g.keys.map((key) => ({ key, name: names[key].name })) }));
 const head = (id: string) => {
   const i = groups.findIndex((g) => g.id === id);
   return { number: String(i + 1).padStart(2, '0'), size: groups[i].keys.length, title: groups[i].title };
@@ -89,36 +130,51 @@ const head = (id: string) => {
 
 <SiteLayout
   title="Components"
-  description={`The ${count} design-system components in Astro Orbit, from Velocity 2, each one live with its code.`}
+  description={`All ${count} components in Astro Orbit: the design-system components, the page parts and the page sections, each one live.`}
 >
   <header class="shell pt-[180px] max-[800px]:pt-[130px]">
     <SectionHead
       as="h1"
       title="Components"
-      blurb={`The ${count} design-system components that come with Astro Orbit: Velocity 2's, in Orbit's colours. Each one is live here, with its code.`}
+      blurb={`All ${count} components that come with Astro Orbit: the design-system components, the page parts and the page sections, each one live in Orbit's colours, with the code to copy.`}
     />
+    <div class="cmp-find">
+      <Icon name="search" size="sm" class="cmp-find__icon" />
+      <label for="cmp-q" class="sr-only">Find a component</label>
+      <input id="cmp-q" type="search" placeholder="Find a component" autocomplete="off" data-cmp-search />
+    </div>
+    <nav class="cmp-jump" aria-label="Component groups">
+      {groups.map((g) => <a href={`#${g.id}`} class="cmp-jump__link">{g.title}</a>)}
+    </nav>
   </header>
 
   <div class="shell cmp">
-    <nav class="cmp__index" aria-label="Component groups">
-      <span class="label-mono cmp__index-label">Groups</span>
-      <ul>
-        {
-          groups.map((g) => (
-            <li>
-              <a href={`#${g.id}`} data-cmp-link={g.id}>
-                {g.title}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+    <nav class="cmp__index" aria-label="All components">
+      {
+        index.map((g) => (
+          <div class="cmp__index-group" data-cmp-index-group={g.id}>
+            <a href={`#${g.id}`} class="cmp__index-title">
+              {g.title} <span>{g.items.length}</span>
+            </a>
+            <ul>
+              {g.items.map((item) => (
+                <li>
+                  <a href={`#${item.key}`} data-cmp-link={item.key}>
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
     </nav>
 
     <div class="cmp__body">
+      <p class="cmp__none" data-cmp-none hidden>No component matches your search.</p>
       {/* ---------------------------------------------------------------- */}
       <section id="form" class="cmp__group" data-cmp-group aria-labelledby="form-title">
-        <p class="label-mono cmp__count">{head('form').number} · {head('form').size} components</p>
+        <p class="cmp__count">{head('form').number} · {head('form').size} components</p>
         <h2 class="cmp__title" id="form-title">{head('form').title}</h2>
         <div class="cmp__grid">
           <Specimen id="button">
@@ -175,7 +231,7 @@ const head = (id: string) => {
 
       {/* ---------------------------------------------------------------- */}
       <section id="data-display" class="cmp__group" data-cmp-group aria-labelledby="data-display-title">
-        <p class="label-mono cmp__count">{head('data-display').number} · {head('data-display').size} components</p>
+        <p class="cmp__count">{head('data-display').number} · {head('data-display').size} components</p>
         <h2 class="cmp__title" id="data-display-title">{head('data-display').title}</h2>
         <div class="cmp__grid">
           <Specimen id="card" wide>
@@ -211,7 +267,7 @@ const head = (id: string) => {
             />
           </Specimen>
           <Specimen id="pagination">
-            <Pagination currentPage={2} totalPages={8} baseUrl="/components/#" />
+            <Pagination currentPage={2} totalPages={8} baseUrl="/components/?page=" />
           </Specimen>
           <Specimen id="progress" wide>
             <Progress value={64} variant="brand" showLabel aria-label="Upload progress" />
@@ -238,7 +294,7 @@ const head = (id: string) => {
 
       {/* ---------------------------------------------------------------- */}
       <section id="feedback" class="cmp__group" data-cmp-group aria-labelledby="feedback-title">
-        <p class="label-mono cmp__count">{head('feedback').number} · {head('feedback').size} components</p>
+        <p class="cmp__count">{head('feedback').number} · {head('feedback').size} components</p>
         <h2 class="cmp__title" id="feedback-title">{head('feedback').title}</h2>
         <div class="cmp__grid">
           <Specimen id="alert" wide>
@@ -263,7 +319,7 @@ const head = (id: string) => {
 
       {/* ---------------------------------------------------------------- */}
       <section id="overlay" class="cmp__group" data-cmp-group aria-labelledby="overlay-title">
-        <p class="label-mono cmp__count">{head('overlay').number} · {head('overlay').size} components</p>
+        <p class="cmp__count">{head('overlay').number} · {head('overlay').size} components</p>
         <h2 class="cmp__title" id="overlay-title">{head('overlay').title}</h2>
         <div class="cmp__grid">
           <Specimen id="dialog">
@@ -271,14 +327,14 @@ const head = (id: string) => {
             <Dialog id="demo-dialog" title="Delete project?" description="This can't be undone." size="sm">
               <p class="text-foreground-muted text-sm">All deployments will be removed.</p>
               <div slot="footer" class="flex justify-end gap-3 px-6 pb-6">
-                <Button variant="outline" data-dialog-close>Cancel</Button>
-                <Button variant="destructive" data-dialog-close>Delete</Button>
+                <Button variant="outline" data-dialog-close="demo-dialog">Cancel</Button>
+                <Button variant="destructive" data-dialog-close="demo-dialog">Delete</Button>
               </div>
             </Dialog>
           </Specimen>
           <Specimen id="sheet">
-            <Button variant="outline" data-sheet-open="demo-sheet">Filters</Button>
-            <Sheet id="demo-sheet" title="Filters" side="right">
+            <Button variant="outline" data-sheet-open="demo-sheet-right">Filters</Button>
+            <Sheet id="demo-sheet-right" title="Filters" side="right">
               <p>Filter controls go here.</p>
               <Button slot="footer" data-sheet-close fullWidth>Show results</Button>
             </Sheet>
@@ -288,6 +344,7 @@ const head = (id: string) => {
               align="end"
               items={[
                 { label: 'Edit', href: '/components/#dropdown', icon: 'pencil' },
+                { label: 'Duplicate', href: '/components/#dropdown', icon: 'copy' },
                 { label: '', separator: true },
                 { label: 'Archive', href: '/components/#dropdown', icon: 'archive', disabled: true },
               ]}
@@ -334,7 +391,7 @@ const head = (id: string) => {
 
       {/* ---------------------------------------------------------------- */}
       <section id="content" class="cmp__group" data-cmp-group aria-labelledby="content-title">
-        <p class="label-mono cmp__count">{head('content').number} · {head('content').size} components</p>
+        <p class="cmp__count">{head('content').number} · {head('content').size} components</p>
         <h2 class="cmp__title" id="content-title">{head('content').title}</h2>
         <div class="cmp__grid">
           <Specimen id="code-block" wide>
@@ -357,7 +414,7 @@ const head = (id: string) => {
 
       {/* ---------------------------------------------------------------- */}
       <section id="marketing" class="cmp__group" data-cmp-group aria-labelledby="marketing-title">
-        <p class="label-mono cmp__count">{head('marketing').number} · {head('marketing').size} components</p>
+        <p class="cmp__count">{head('marketing').number} · {head('marketing').size} components</p>
         <h2 class="cmp__title" id="marketing-title">{head('marketing').title}</h2>
         <div class="cmp__grid">
           <Specimen id="cta" wide>
@@ -373,7 +430,7 @@ const head = (id: string) => {
           <Specimen id="social-proof">
             <SocialProof text="Used by people who build with Astro" avatarCount={4} size="md" />
           </Specimen>
-          <Specimen id="terminal-demo" wide note="The animation is Velocity's own: it types the commands that start a Velocity project.">
+          <Specimen id="terminal-demo" wide note="It types the commands in Astro Orbit's README that set up a site.">
             <TerminalDemo client:visible />
           </Specimen>
           <Specimen id="video-embed" wide note="Nothing loads from YouTube until you press play.">
@@ -389,7 +446,7 @@ const head = (id: string) => {
 
       {/* ---------------------------------------------------------------- */}
       <section id="patterns" class="cmp__group" data-cmp-group aria-labelledby="patterns-title">
-        <p class="label-mono cmp__count">{head('patterns').number} · {head('patterns').size} components</p>
+        <p class="cmp__count">{head('patterns').number} · {head('patterns').size} components</p>
         <h2 class="cmp__title" id="patterns-title">{head('patterns').title}</h2>
         <div class="cmp__grid">
           <Specimen id="form-field" wide>
@@ -411,40 +468,376 @@ const head = (id: string) => {
           <Specimen id="empty-state" wide>
             <EmptyState icon="search" title="No results" description="Try a different search term." actionLabel="Clear search" actionHref="/components/#empty-state" />
           </Specimen>
-          <Specimen id="page-header" wide>
-            <PageHeader eyebrow="Company" title="About us" lead="We build fast, accessible websites." />
-          </Specimen>
           <Specimen id="media-slot" wide note="Without a photo in src/assets/photos/, the slot holds its place with a placeholder, as here.">
             <MediaSlot photo="team" alt="The team outside the office" label="Team photo" ratio="4/3" />
+          </Specimen>
+          <Specimen id="contact-form" wide note="A form with name, email and message that posts to /api/contact, the endpoint the Contact page's own form sends to (the connect-forms skill sets up delivery).">
+            <ContactForm />
+          </Specimen>
+          <Specimen id="newsletter-form" wide note="It posts the address to /api/newsletter, as the signup under each blog post does. It's double opt-in: an address is added only after its owner clicks the link in the email.">
+            <NewsletterForm buttonText="Subscribe" class="max-w-md" />
+          </Specimen>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      <section id="page" class="cmp__group" data-cmp-group aria-labelledby="page-title">
+        <p class="cmp__count">{head('page').number} · {head('page').size} components</p>
+        <h2 class="cmp__title" id="page-title">{head('page').title}</h2>
+        <div class="cmp__grid">
+          <Specimen id="header" wide note="A sample with links on this page. Orbit's own pages use their own menu (Nav in src/components/site/); this header is there for a page of your own.">
+            <Header
+              position="static"
+              shape="floating"
+              size="md"
+              showThemeToggle={false}
+              showMobileMenu={false}
+              showLanguageSwitcher={false}
+              nav={[
+                { label: 'Form', href: '/components/#form' },
+                { label: 'Overlay', href: '/components/#overlay' },
+                { label: 'Sections', href: '/components/#sections' },
+              ]}
+              cta={{ label: 'Get in touch', href: '/components/#page' }}
+              showCta
+            >
+              <span slot="logo" class="font-display text-lg font-semibold text-foreground">{siteConfig.mark}</span>
+            </Header>
+          </Specimen>
+          <Specimen id="footer" wide note="A sample with three columns. Orbit's own pages use their own footer (Footer in src/components/site/); this one is there for a page of your own.">
+            <Footer
+              layout="columns"
+              columns={3}
+              linkGroups={[
+                { title: 'Components', links: [{ label: 'Form', href: '/components/#form' }, { label: 'Overlay', href: '/components/#overlay' }] },
+                { title: 'Page', links: [{ label: 'Page parts', href: '/components/#page' }, { label: 'Sections', href: '/components/#sections' }] },
+              ]}
+            >
+              <span slot="logo" class="font-display text-lg font-semibold text-foreground">{siteConfig.mark}</span>
+            </Footer>
+          </Specimen>
+          <Specimen id="logo">
+            <a href="/components/#logo" class="flex items-center gap-2">
+              <Logo size="lg" />
+              <span class="font-semibold text-foreground">Astro Orbit</span>
+            </a>
+          </Specimen>
+          <Specimen id="breadcrumbs" note="Here without its structured data (schema={false}), as this trail is a sample.">
+            <Breadcrumbs schema={false} items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: 'Hello world' }]} />
+          </Specimen>
+          <Specimen id="hero" wide note="Its title is a slot: on a page, give it the page's only <h1>. Here it's an <h2>, as this page has its own.">
+            <Hero layout="centered" size="sm" showGrid>
+              <Badge slot="badge" pill>New</Badge>
+              <h2 slot="title">Build faster sites</h2>
+              <p slot="description">A production-ready Astro starter.</p>
+              <div slot="actions" class="flex gap-3">
+                <Button size="lg" href="/components/#hero">Get started</Button>
+              </div>
+            </Hero>
+          </Specimen>
+          <Specimen id="page-header" wide note="On a page it holds the page's only <h1>. Here it's an <h2> (headingLevel={2}), as this page has its own.">
+            <PageHeader headingLevel={2} eyebrow="Company" title="About us" lead="We build fast, accessible websites." />
+          </Specimen>
+          <Specimen id="consent-banner" wide note="A still sample (preview), whose buttons do nothing. On a site with PUBLIC_CONSENT_ENABLED, BaseLayout shows the real banner at the foot of the window until the visitor chooses.">
+            <ConsentBanner preview />
           </Specimen>
         </div>
       </section>
     </div>
   </div>
 
-  <div class="pb-[120px] max-[800px]:pb-[80px]"></div>
+  <div id="sections" class="cmp__sections" data-cmp-group>
+    <div class="shell pb-12">
+      <p class="cmp__count">{head('sections').number} · {head('sections').size} sections</p>
+      <h2 class="cmp__title">Sections</h2>
+      <p class="text-foreground-secondary max-w-2xl text-lg">Full-width page sections built from the components above, in <code>src/components/blocks/</code>. The copy comes in as props, and each one takes a tone: default, secondary, invert or brand.</p>
+    </div>
+
+    <div id="page-hero" class="cmp__section" data-cmp-item data-name="PageHero">
+      <PageHero headingLevel={2} eyebrow="PageHero" title="Family medicine" lead="The opening band of an inner page. On a page it holds the page's only <h1>; here it's an <h2>.">
+        <Breadcrumbs slot="breadcrumbs" schema={false} items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />
+        <Button variant="brand" size="lg" href="/components/#sections">Book a visit</Button>
+      </PageHero>
+    </div>
+
+    <div id="section" class="cmp__section" data-cmp-item data-name="Section">
+      <PatternSection id="section-sample" eyebrow="Section" title="Everything you need" lead="A band with a heading, a line and room for anything under it." tone="default">
+        <Button slot="action" variant="outline" href="/components/#sections">Read the docs</Button>
+        <div class="grid gap-6 md:grid-cols-3">
+          <Card>Fast by default.</Card>
+          <Card>Accessible.</Card>
+          <Card>Yours to change.</Card>
+        </div>
+      </PatternSection>
+    </div>
+
+    <div id="cta-band" class="cmp__section" data-cmp-item data-name="CtaBand">
+      <CtaBand title="Ready to start?" lead="CtaBand: a closing call to action." tone="brand">
+        <Button size="lg" href="/components/#sections">Get in touch</Button>
+      </CtaBand>
+    </div>
+
+    <div id="steps" class="cmp__section" data-cmp-item data-name="Steps">
+      <Steps
+        eyebrow="Steps"
+        title="How it works"
+        lead="A numbered process in columns or a list."
+        tone="secondary"
+        items={[
+          { title: 'Create the project', body: 'One command scaffolds a site with your choice of components.' },
+          { title: 'Make it yours', body: 'Set your brand colour, fonts and copy. Sections pick them up.' },
+          { title: 'Ship it', body: 'Deploy to Vercel, Netlify or Cloudflare with zero config.' },
+        ]}
+      />
+    </div>
+
+    <div id="testimonials" class="cmp__section" data-cmp-item data-name="Testimonials">
+      <Testimonials
+        eyebrow="Testimonials"
+        title="What people say"
+        items={[
+          { quote: 'We launched a client site in two days, and it scored 100 on every Lighthouse metric.', name: 'Ana Ruiz', role: 'Studio lead', rating: 5 },
+          { quote: 'The sections saved us from rebuilding the same FAQ and CTA on every project.', name: 'Sam Lee', role: 'Freelance developer', rating: 5 },
+          { quote: 'Translations, dark mode and accessibility were already done. We just wrote copy.', name: 'Priya Shah', role: 'Product designer' },
+        ]}
+      />
+    </div>
+
+    <div id="band" class="cmp__section" data-cmp-item data-name="Band">
+      <Band eyebrow="Band" title="An inverted band" lead="Text, borders and buttons recolour themselves inside invert and brand bands." tone="invert">
+        <div class="flex flex-wrap gap-3">
+          <Button>Primary</Button>
+          <Button variant="outline">Outline</Button>
+        </div>
+      </Band>
+    </div>
+
+    <div class="cmp__section" data-cmp-item data-name="Band">
+      <Band eyebrow="Band" title="A brand band" lead="Filled with the brand colour, with dark ink text that passes contrast." tone="brand">
+        <div class="flex flex-wrap gap-3">
+          <Button>Primary</Button>
+          <Button variant="outline">Outline</Button>
+        </div>
+      </Band>
+    </div>
+
+    <div id="faq" class="cmp__section" data-cmp-item data-name="Faq">
+      <Faq
+        eyebrow="FAQ"
+        title="Common questions"
+        schema={false}
+        items={[
+          { question: 'Do sections work without JavaScript?', answer: 'Yes. They render to HTML at build time, and the accordion uses native details elements.' },
+          { question: 'Can I change how a section looks?', answer: 'Pass a tone, or wrap the section in your own component and add classes. Upgrades replace the section files, so do not edit them directly.' },
+          { question: 'Are they translated?', answer: 'All copy comes in as props, so pass strings from your translations. Built-in labels are in English, Spanish and French.' },
+        ]}
+      />
+    </div>
+
+    <div id="hours" class="cmp__section" data-cmp-item data-name="Hours">
+      <Band eyebrow="Hours" title="Opening hours" tone="secondary">
+        <Hours
+          bare
+          rows={[
+            { days: 'Monday–Friday', time: '8:00–18:00' },
+            { days: 'Saturday', time: '9:00–13:00' },
+            { days: 'Sunday', time: 'Closed' },
+          ]}
+          note="Closed on public holidays."
+        />
+      </Band>
+    </div>
+
+    <div id="feature-grid" class="cmp__section" data-cmp-item data-name="FeatureGrid">
+      <FeatureGrid
+        eyebrow="FeatureGrid"
+        title="Everything a site needs"
+        lead="Icon, title and a line each, in 2, 3 or 4 columns."
+        items={[
+          { icon: 'zap', title: 'Fast by default', body: 'Pages are static HTML. JavaScript loads only where a component needs it.' },
+          { icon: 'globe', title: 'Every language', body: 'Translated URLs, hreflang and a localized sitemap.' },
+          { icon: 'shield-check', title: 'Strict CSP', body: 'A hash-based script policy on every page, tested in CI.' },
+          { icon: 'palette', title: 'One theme file', body: 'Semantic tokens feed every component, in light and dark.' },
+          { icon: 'bot', title: 'Agent-ready', body: 'Rules, skills and a check that catches agent mistakes.' },
+          { icon: 'accessibility', title: 'Accessible', body: 'Every page passes axe WCAG 2 A/AA in CI.' },
+        ]}
+      />
+    </div>
+
+    <div id="feature-split" class="cmp__section" data-cmp-item data-name="FeatureSplit">
+      <FeatureSplit
+        eyebrow="FeatureSplit"
+        title="One feature beside a picture"
+        lead="Points and buttons on one side, a photo or a designed placeholder on the other."
+        points={['Alternate sides with reverse', 'MediaSlot or your own media', 'Buttons in the default slot']}
+        alt="Product screenshot"
+        tone="secondary"
+      >
+        <Button href="#sections">See the sections</Button>
+      </FeatureSplit>
+    </div>
+
+    <div id="stats-band" class="cmp__section" data-cmp-item data-name="StatsBand">
+      <StatsBand
+        eyebrow="StatsBand"
+        title="Headline numbers"
+        stats={[
+          { value: '60', label: 'Components and sections' },
+          { value: '0 KB', label: 'JavaScript by default' },
+          { value: '3', label: 'Languages out of the box' },
+          { value: '2,000+', label: 'Lucide icons by name' },
+        ]}
+      />
+    </div>
+
+    <div id="pricing" class="cmp__section" data-cmp-item data-name="Pricing">
+      <Pricing
+        eyebrow="Pricing"
+        title="Plans side by side"
+        tone="secondary"
+        plans={[
+          { name: 'Starter', price: '$0', period: '/ month', description: 'For a first site.', features: ['1 site', 'Community support'], cta: { label: 'Start free', href: '#sections' } },
+          { name: 'Pro', price: '$29', period: '/ month', description: 'For studios.', features: ['10 sites', 'Email support', 'Premium templates'], cta: { label: 'Go Pro', href: '#sections' }, highlighted: true, badge: 'Most popular' },
+          { name: 'Team', price: "Let's talk", description: 'For larger teams.', features: ['Unlimited sites', 'Priority support'], cta: { label: 'Contact us', href: '#sections' } },
+        ]}
+        note="Example plans. Prices are display text."
+      />
+    </div>
+
+    <div id="logo-cloud" class="cmp__section" data-cmp-item data-name="LogoCloud">
+      <LogoCloud label="LogoCloud: trusted by teams at" logos={demoLogos} />
+    </div>
+
+    <div id="contact-section" class="cmp__section" data-cmp-item data-name="ContactSection">
+      <ContactSection
+        eyebrow="ContactSection"
+        title="Talk to a person"
+        lead="Ways to reach you beside the contact form."
+        details={[
+          { icon: 'mail', label: 'Email', value: 'hello@example.com', href: 'mailto:hello@example.com' },
+          { icon: 'phone', label: 'Phone', value: '+1 555 0100', href: 'tel:+15550100' },
+          { icon: 'map-pin', label: 'Office', value: '12 Main St, Dallas, TX' },
+        ]}
+      />
+    </div>
+
+    <div id="timeline" class="cmp__section" data-cmp-item data-name="Timeline">
+      <Timeline
+        eyebrow="Timeline"
+        title="Dated events down a line"
+        items={[
+          { date: 'February 2026', title: 'Version 1.0', body: 'Astro 6, design tokens and the first components.' },
+          { date: 'October 2026', title: 'Version 2.0', body: 'Rebuilt for Astro 7 with a strict CSP by default.' },
+          { date: 'November 2026', title: 'Version 2.6', body: 'Page sections and every Lucide icon.' },
+        ]}
+      />
+    </div>
+
+    <div id="team" class="cmp__section" data-cmp-item data-name="Team">
+      <Team
+        eyebrow="Team"
+        title="The people behind it"
+        tone="secondary"
+        columns={4}
+        people={[
+          { name: 'Ana Ruiz', role: 'Founder', bio: 'Builds sites and the starter they run on.', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }] },
+          { name: 'Sam Lee', role: 'Design', links: [{ label: 'Website', href: '#sections', icon: 'globe' }] },
+          { name: 'Priya Shah', role: 'Engineering' },
+          { name: 'Jon Park', role: 'Support' },
+        ]}
+      />
+    </div>
+  </div>
 </SiteLayout>
 
 <script>
-  // The group in view is the current one in the index.
-  function initIndex() {
+  // The index beside the page lights up the component in view; the search in
+  // the hero shows only the components whose name matches; each component's
+  // Preview and Code tabs switch its panels.
+  function initComponentsPage() {
+    const page = document.querySelector<HTMLElement>('.cmp');
+    if (!page || page.dataset.ready) return;
+    page.dataset.ready = 'true';
+
     const links = new Map(
       [...document.querySelectorAll<HTMLAnchorElement>('[data-cmp-link]')].map((a) => [a.dataset.cmpLink, a])
     );
-    if (links.size === 0) return;
+    const items = [...document.querySelectorAll<HTMLElement>('[data-cmp-item]')];
+    const index = document.querySelector<HTMLElement>('.cmp__index');
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
+          const link = links.get(entry.target.id);
+          if (!link) continue;
           for (const a of links.values()) a.removeAttribute('aria-current');
-          links.get(entry.target.id)?.setAttribute('aria-current', 'true');
+          link.setAttribute('aria-current', 'true');
+          // Keep the current name in view in the index, which scrolls on its own.
+          if (index && index.scrollHeight > index.clientHeight) {
+            const top = link.getBoundingClientRect().top - index.getBoundingClientRect().top + index.scrollTop;
+            if (top < index.scrollTop + 40 || top > index.scrollTop + index.clientHeight - 60) {
+              index.scrollTop = top - index.clientHeight / 3;
+            }
+          }
         }
       },
-      { rootMargin: '-30% 0px -60% 0px' }
+      { rootMargin: '-35% 0px -55% 0px' }
     );
-    document.querySelectorAll('[data-cmp-group]').forEach((group) => observer.observe(group));
+    items.forEach((item) => item.id && observer.observe(item));
+
+    // Search: by name, ignoring case and spaces ("toggle group" finds ToggleGroup).
+    const search = document.querySelector<HTMLInputElement>('[data-cmp-search]');
+    const none = document.querySelector<HTMLElement>('[data-cmp-none]');
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-cmp-group]')];
+    const norm = (v: string) => v.toLowerCase().replace(/[\s-]/g, '');
+    search?.addEventListener('input', () => {
+      const q = norm(search.value);
+      let shown = 0;
+      for (const item of items) {
+        const match = !q || norm(item.dataset.name ?? '').includes(q);
+        item.hidden = !match;
+        if (item.id) links.get(item.id)?.parentElement?.toggleAttribute('hidden', !match);
+        if (match) shown++;
+      }
+      for (const group of groups) {
+        const any = [...group.querySelectorAll<HTMLElement>('[data-cmp-item]')].some((el) => !el.hidden);
+        group.hidden = !any;
+        document.querySelector(`[data-cmp-index-group="${group.id}"]`)?.toggleAttribute('hidden', !any);
+      }
+      if (none) none.hidden = shown > 0;
+    });
+    // Enter takes the reader to the first match.
+    search?.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      items.find((item) => !item.hidden)?.scrollIntoView({ block: 'start' });
+    });
+
+    // Tabs, with the arrow keys between them.
+    document.querySelectorAll<HTMLElement>('.spec').forEach((spec) => {
+      const tabs = [...spec.querySelectorAll<HTMLButtonElement>('[data-spec-tab]')];
+      const select = (tab: HTMLButtonElement) => {
+        for (const t of tabs) {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          const panel = spec.querySelector<HTMLElement>(`[data-spec-panel="${t.dataset.specTab}"]`);
+          if (panel) panel.hidden = !on;
+        }
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          const next = tabs[(i + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          select(next);
+          next.focus();
+        });
+      });
+    });
   }
-  initIndex();
+  initComponentsPage();
+  document.addEventListener('astro:after-swap', initComponentsPage);
 </script>
 
 <style>
@@ -455,59 +848,101 @@ const head = (id: string) => {
     margin-top: 72px;
   }
 
+  /* The index: every component by name under its group, beside the page.
+     It scrolls on its own when it's taller than the window. */
   .cmp__index {
     position: sticky;
     top: 120px;
     align-self: start;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 8px;
+    scrollbar-width: thin;
   }
 
-  .cmp__index-label {
-    display: block;
-    margin-bottom: 16px;
+  .cmp__index-group + .cmp__index-group {
+    margin-top: 22px;
+  }
+
+  .cmp__index-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-foreground) !important;
+    text-decoration: none;
+  }
+
+  .cmp__index-title span {
+    font-weight: 500;
     color: var(--color-foreground-muted);
   }
 
   .cmp__index ul {
     display: grid;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
+    gap: 2px;
+    margin: 8px 0 0;
+    padding: 0 0 0 10px;
+    border-left: 1px solid var(--color-border);
     list-style: none;
   }
 
-  .cmp__index a {
-    font-size: 15px;
-    color: var(--color-foreground-secondary);
+  .cmp__index li a {
+    display: block;
+    margin-left: -11px;
+    padding: 3px 0 3px 10px;
+    border-left: 2px solid transparent;
+    font-size: 14px;
+    color: var(--color-foreground-muted);
     text-decoration: none;
   }
 
-  .cmp__index a:hover,
-  .cmp__index a[aria-current] {
+  .cmp__index li a:hover {
     color: var(--color-foreground);
   }
 
-  .cmp__index a[aria-current] {
+  .cmp__index li a[aria-current] {
+    border-left-color: var(--orbit-500);
     font-weight: 600;
+    color: var(--color-foreground);
   }
 
   .cmp__index a:focus-visible {
     outline: 2px solid var(--color-ring);
-    outline-offset: 3px;
+    outline-offset: 2px;
     border-radius: 4px;
   }
 
-  .cmp__group {
+  .cmp__group,
+  .cmp__sections {
     scroll-margin-top: 110px;
+  }
+
+  .cmp__sections {
+    margin-top: 120px;
+    padding-bottom: var(--space-section);
+  }
+
+  .cmp__sections > div:first-child .cmp__title {
+    margin-bottom: 16px;
   }
 
   .cmp__group + .cmp__group {
     margin-top: 96px;
   }
 
-  /* Small text in the brand colour: the text roles, not --hero-accent,
-     which is the line colour in dark mode. */
+  /* Small text in the brand colour: the text roles, which keep 4.5:1 in
+     both modes whatever brand colour the owner picks. */
   .cmp__count {
     margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--orbit-text);
   }
 
@@ -523,13 +958,103 @@ const head = (id: string) => {
     line-height: 1;
     letter-spacing: var(--display-tracking);
     text-transform: var(--display-case);
+    color: var(--color-foreground);
   }
 
+  /* One component to a row. */
   .cmp__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .cmp__group[hidden],
+  .cmp__sections[hidden],
+  .cmp__section[hidden],
+  .cmp__index-group[hidden],
+  .cmp__index li[hidden] {
+    display: none;
+  }
+
+  .cmp__section {
+    scroll-margin-top: 100px;
+  }
+
+  .cmp__none {
+    margin: 0 0 32px;
+    font-size: 16px;
+    color: var(--color-foreground-secondary);
+  }
+
+  /* Under the heading: the search and the links to the groups. */
+  .cmp-find {
+    position: relative;
+    width: min(100%, 420px);
+    margin-top: 32px;
+  }
+
+  .cmp-find :global(.cmp-find__icon) {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: var(--color-foreground-muted);
+    pointer-events: none;
+  }
+
+  .cmp-find input {
+    width: 100%;
+    height: 48px;
+    padding: 0 18px 0 44px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: var(--color-card);
+    font-size: 16px;
+    color: var(--color-foreground);
+  }
+
+  .cmp-find input::placeholder {
+    color: var(--color-foreground-muted);
+  }
+
+  .cmp-find input:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  .cmp-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .cmp-jump__link {
+    padding: 7px 14px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-foreground-secondary);
+    text-decoration: none;
+  }
+
+  .cmp-jump__link:hover {
+    border-color: var(--color-foreground);
+    color: var(--color-foreground);
+  }
+
+  .cmp-jump__link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  /* The header sample's links take the secondary grey: on the stage's
+     second background the header's muted grey falls to 3.5:1 in light
+     mode. */
+  :global(#header-preview .hdr-invert-text) {
+    color: var(--color-foreground-secondary);
+    opacity: 1;
   }
 
   @media (max-width: 1100px) {
@@ -538,42 +1063,17 @@ const head = (id: string) => {
     }
   }
 
+  /* On a tablet and a phone the search and the links to the groups under
+     the heading take the index's place. */
   @media (max-width: 900px) {
     .cmp {
       grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
+      gap: 0;
       margin-top: 40px;
     }
 
     .cmp__index {
-      position: static;
-      margin-inline: calc(var(--gutter, 20px) * -1);
-      padding-inline: var(--gutter, 20px);
-      overflow-x: auto;
-    }
-
-    .cmp__index-label {
       display: none;
-    }
-
-    .cmp__index ul {
-      display: flex;
-      gap: 8px;
-      width: max-content;
-    }
-
-    .cmp__index a {
-      display: block;
-      padding: 8px 14px;
-      border: 1px solid var(--color-border-strong);
-      border-radius: 999px;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    .cmp__index a[aria-current] {
-      background: var(--color-foreground);
-      color: var(--color-background);
     }
   }
 </style>

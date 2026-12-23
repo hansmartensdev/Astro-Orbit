@@ -306,6 +306,10 @@ function checkSource() {
     { file: 'src/content/authors/alex-morgan.json', pattern: /Alex Morgan/g },
     { file: 'astro.config.mjs', pattern: /hello@example\.com/g },
     { file: 'public/favicon.svg', pattern: />\s*am\/\s*</g },
+    ...['logomark', 'logomark-dark', 'logo-full', 'logo-full-dark'].map((name) => ({
+      file: `src/assets/branding/${name}.svg`,
+      pattern: />\s*am\/\s*</g,
+    })),
   ];
   for (const { file, pattern } of demo) {
     if (!fs.existsSync(path.join(root, file))) continue;
@@ -326,6 +330,8 @@ function checkSource() {
           ? "Change CONTACT_TO's and CONTACT_FROM's defaults to your own addresses, or set both on the host."
           : file === 'public/favicon.svg'
             ? 'Put your own mark in the favicon.'
+            : file.startsWith('src/assets/branding/')
+              ? 'Put your own logo in src/assets/branding/ (the Logo component, and the Header and Footer samples on /components, show it).'
             : file.startsWith('src/content/authors/')
               ? 'Rename the file after yourself and put your own name, bio and links in it.'
               : 'Put your own details here (the start-site skill lists them all).',

@@ -1,5 +1,5 @@
 /**
- * The tools in the About card's stack marquee (StackMarquee.astro), in
+ * The tools in the About page's ticker (sections/Ticker.astro), in
  * order. Logos are Simple Icons paths (CC0) in a 24x24 box.
  */
 export interface StackTool {

@@ -197,6 +197,11 @@ const fr: Dictionary = {
       carousel: 'carrousel',
       slide: 'diapositive',
     },
+    sections: {
+      rating: 'Note : {rating} sur 5',
+      day: 'Jour',
+      hours: 'Horaires',
+    },
     media: {
       photo: 'Photo',
       placeholder: 'Emplacement pour image\u00a0: {name}',

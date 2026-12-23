@@ -1,0 +1,142 @@
+---
+/**
+ * Ticker
+ *
+ * One row of the tools the site is built with, each with its logo, running
+ * across the page without end and faded out at both edges, as on Astro
+ * Rocket. It pauses while the pointer or keyboard focus is on it. Under
+ * reduced motion it doesn't move: the tools wrap onto as many lines as they
+ * need.
+ *
+ * The list is in the page once for screen readers; the copy that makes the
+ * loop seamless is hidden from them.
+ *
+ * Tools: src/config/stack.config.ts.
+ */
+import { stackTools } from '@/config/stack.config';
+
+interface Props {
+  /** Seconds for one full loop. */
+  duration?: number;
+  class?: string;
+}
+
+const { duration = 48, class: className } = Astro.props;
+---
+
+<div class:list={['orb-ticker', className]} style={`--ticker-duration: ${duration}s`}>
+  <div class="orb-ticker__window">
+    <div class="orb-ticker__track">
+      <ul class="orb-ticker__list">
+        {stackTools.map((tool) => (
+          <li>
+            <span class="orb-ticker__logo" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={tool.icon} /></span>
+            {tool.name}
+          </li>
+        ))}
+      </ul>
+      <ul class="orb-ticker__list orb-ticker__copy" aria-hidden="true">
+        {stackTools.map((tool) => (
+          <li>
+            <span class="orb-ticker__logo"><svg viewBox="0 0 24 24" set:html={tool.icon} /></span>
+            {tool.name}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .orb-ticker {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  .orb-ticker__window {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .orb-ticker__track {
+    display: flex;
+    width: max-content;
+    animation: orb-ticker var(--ticker-duration) linear infinite;
+  }
+  .orb-ticker:hover .orb-ticker__track,
+  .orb-ticker:focus-within .orb-ticker__track {
+    animation-play-state: paused;
+  }
+  .orb-ticker__list {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .orb-ticker__list li {
+    display: flex;
+    align-items: center;
+    padding-right: 2rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--foreground);
+  }
+  /* A tool's logo, in the brand colour on a soft disc. */
+  .orb-ticker__logo {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--orbit-400) 16%, transparent);
+    color: var(--hero-accent);
+  }
+  :global(.dark) .orb-ticker__logo {
+    color: var(--orbit-300);
+  }
+  .orb-ticker__logo svg {
+    width: 18px;
+    height: 18px;
+  }
+  .orb-ticker__logo :global(path) {
+    fill: currentColor;
+  }
+  /* A small dot in the brand colour between the tools. */
+  .orb-ticker__list li::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-left: 2rem;
+    border-radius: 50%;
+    background: var(--orbit-500);
+    box-shadow: 0 0 14px var(--orbit-500);
+  }
+  @keyframes orb-ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb-ticker__window {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .orb-ticker__track {
+      width: auto;
+      animation: none;
+    }
+    .orb-ticker__list {
+      flex-wrap: wrap;
+      row-gap: 0.75rem;
+    }
+    .orb-ticker__copy {
+      display: none;
+    }
+  }
+</style>

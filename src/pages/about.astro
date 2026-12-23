@@ -15,7 +15,7 @@ import type { ImageMetadata } from 'astro';
 import { rich } from '@/lib/rich';
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import CinemaHero from '@/components/site/CinemaHero.astro';
-import StackMarquee from '@/components/sections/StackMarquee.astro';
+import Ticker from '@/components/sections/Ticker.astro';
 import Cta from '@/components/sections/Cta.astro';
 
 import siteConfig from '@/config/site.config';
@@ -142,7 +142,7 @@ import { t, upper } from '@/i18n';
       <p class="ab__line" data-reveal data-reveal-delay="0.1" set:html={rich(about.tools.text)} />
     </div>
     <div class="ab__marquee" data-reveal>
-      <StackMarquee />
+      <Ticker />
     </div>
   </section>
 
@@ -344,25 +344,6 @@ import { t, upper } from '@/i18n';
 
   .ab__marquee {
     margin-top: clamp(48px, 6vw, 72px);
-  }
-
-  /* The tool cards were made for the ink About card; here they sit on the
-     page grounds. */
-  .ab__marquee :global(.smq__item) {
-    border-color: var(--border-strong);
-    background: var(--background-elevated);
-  }
-
-  .ab__marquee :global(.smq__icon) {
-    color: var(--hero-accent);
-  }
-
-  :global(.dark) .ab__marquee :global(.smq__icon) {
-    color: var(--orbit-300);
-  }
-
-  .ab__marquee :global(.smq__name) {
-    color: var(--foreground);
   }
 
   @media (prefers-reduced-motion: reduce) {
