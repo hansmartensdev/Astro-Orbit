@@ -199,6 +199,11 @@ const en = {
       carousel: 'carousel',
       slide: 'slide',
     },
+    sections: {
+      rating: 'Rated {rating} out of 5',
+      day: 'Day',
+      hours: 'Hours',
+    },
     media: {
       photo: 'Photo',
       placeholder: 'Image placeholder: {name}',

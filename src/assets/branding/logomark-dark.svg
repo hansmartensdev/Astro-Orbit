@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- The site's mark, as public/favicon.svg draws it, for Velocity's Logo
+       (and the Header and Footer that use it). Replace it with the owner's
+       own logo; the rebrand skill lists it. -->
+  <rect width="48" height="48" rx="10" fill="#eef2f4"/>
+  <text x="24" y="25" fill="#0c1016" font-family="Archivo, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" letter-spacing="-1" text-anchor="middle" dominant-baseline="central">am/</text>
+</svg>

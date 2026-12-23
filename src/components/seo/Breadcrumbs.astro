@@ -11,10 +11,12 @@ interface BreadcrumbItem {
 
 interface Props {
   items: BreadcrumbItem[];
+  /** false leaves out the structured data, for a sample trail (/components). */
+  schema?: boolean;
   class?: string;
 }
 
-const { items, class: className } = Astro.props;
+const { items, schema: withSchema = true, class: className } = Astro.props;
 
 // Build schema items with full URLs
 const schemaItems = items.map((item) => ({
@@ -26,7 +28,7 @@ const schema = createBreadcrumbSchema(schemaItems);
 import { t } from '@/i18n';
 ---
 
-<JsonLd schema={schema} />
+{withSchema && <JsonLd schema={schema} />}
 
 <nav aria-label={t.nav.breadcrumb} class={cn('text-sm', className)}>
   <ol class="flex flex-wrap items-center gap-2">

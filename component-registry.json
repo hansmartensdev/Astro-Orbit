@@ -114,7 +114,7 @@
       "useInstead": [
         "Item content is plain text; for rich content per item use native <details> with the same classes, or Tabs."
       ],
-      "example": "---\nimport Accordion from '@/components/ui/overlay/Accordion/Accordion.astro';\n---\n\n<Accordion\n  variant=\"card\"\n  exclusive\n  items={[\n    { title: 'Is it free?', content: 'Yes, Velocity is MIT licensed.', defaultOpen: true },\n    { title: 'Can I use React?', content: 'Yes, as islands.' },\n  ]}\n/>"
+      "example": "---\nimport Accordion from '@/components/ui/overlay/Accordion/Accordion.astro';\n---\n\n<Accordion\n  variant=\"card\"\n  exclusive\n  items={[\n    { title: 'Can I change the colour?', content: 'Yes, in the theme\\'s settings.', defaultOpen: true },\n    { title: 'Can I use React?', content: 'Yes, as islands.' },\n  ]}\n/>"
     },
     "alert": {
       "name": "Alert",
@@ -162,7 +162,7 @@
       "useInstead": [
         "Use AnnouncementBar for site-wide notices instead of an Alert at the top of a page; change its id for each new announcement."
       ],
-      "example": "---\nimport AnnouncementBar from '@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro';\n---\n\n<AnnouncementBar id=\"launch-2-6\" href=\"/blog/velocity-2-6\" linkLabel=\"Read the post\" tone=\"brand\">\n  Velocity 2.6 is out.\n</AnnouncementBar>"
+      "example": "---\nimport AnnouncementBar from '@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro';\n---\n\n<AnnouncementBar id=\"launch-2-6\" href=\"/blog/\" linkLabel=\"Read the post\" tone=\"brand\">\n  Version 2.6 is out.\n</AnnouncementBar>"
     },
     "avatar": {
       "name": "Avatar",
@@ -707,7 +707,7 @@
       "useInstead": [
         "Use CodeBlock for multi-line code."
       ],
-      "example": "---\nimport NpmCopyButton from '@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro';\n---\n\n<NpmCopyButton command=\"npm create velocity-astro@latest\" size=\"md\" />"
+      "example": "---\nimport NpmCopyButton from '@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro';\n---\n\n<NpmCopyButton command=\"pnpm install\" size=\"md\" />"
     },
     "page-header": {
       "name": "PageHeader",
@@ -1074,7 +1074,7 @@
     },
     "terminal-demo": {
       "name": "TerminalDemo",
-      "description": "React island that animates a terminal replaying the create-velocity-astro CLI prompts. Takes no props.",
+      "description": "React island that animates a terminal replaying Astro Orbit's setup from its README: clone, install and start the dev server. Takes no props.",
       "category": "ui",
       "subcategory": "marketing",
       "files": [
@@ -1229,6 +1229,403 @@
         "Use VideoEmbed for any YouTube or Vimeo video instead of a raw <iframe>, which loads third-party scripts and cookies on page load."
       ],
       "example": "---\nimport VideoEmbed from '@/components/ui/marketing/VideoEmbed/VideoEmbed.astro';\n---\n\n<VideoEmbed provider=\"youtube\" videoId=\"dQw4w9WgXcQ\" title=\"Product tour\" />"
+    },
+    "consent-banner": {
+      "name": "ConsentBanner",
+      "description": "Cookie consent banner and settings dialog with Google Consent Mode v2; renders only when PUBLIC_CONSENT_ENABLED is true.",
+      "category": "ui",
+      "subcategory": "overlay",
+      "files": [
+        "src/components/ui/overlay/ConsentBanner/ConsentBanner.astro",
+        "src/components/ui/overlay/ConsentBanner/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [],
+        "components": [
+          "dialog",
+          "button",
+          "switch"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "BaseLayout already renders ConsentBanner; configure categories and copy in src/config/consent.config.ts instead of adding it to pages."
+      ],
+      "example": "---\nimport ConsentBanner from '@/components/ui/overlay/ConsentBanner/ConsentBanner.astro';\n---\n\n<!-- Already in src/layouts/BaseLayout.astro -->\n<ConsentBanner position=\"bottom\" />"
+    },
+    "section": {
+      "name": "Section",
+      "description": "Page section with standard spacing and width, an optional eyebrow/title/lead heading block, action slot, and tone (default, secondary, invert, brand), width and pad. A thin wrapper over blocks/Band.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/Section.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Section for every content band on a page instead of hand-rolled <section> padding and container classes."
+      ],
+      "example": "---\nimport Section from '@/components/patterns/Section.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Section id=\"features\" eyebrow=\"Features\" title=\"Everything you need\" lead=\"Fast by default.\" tone=\"secondary\">\n  <Button slot=\"action\" variant=\"outline\" href=\"/docs\">Read the docs</Button>\n  <div class=\"grid gap-6 md:grid-cols-3\"><!-- cards --></div>\n</Section>"
+    },
+    "band": {
+      "name": "Band",
+      "description": "Page band with tone (default, secondary, invert, brand), width (default, wide, narrow), padding, an optional eyebrow/title/lead heading and a background slot for a photo or texture layer. Every section renders one.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Band.astro",
+        "src/components/blocks/band.variants.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Band (or Section) for a custom content band instead of hand-rolled <section> padding, container and background classes.",
+        "Use tone=\"invert\" or tone=\"brand\" for contrast bands; text and buttons inside recolour automatically."
+      ],
+      "example": "---\nimport Band from '@/components/blocks/Band.astro';\n---\n\n<Band eyebrow=\"Why us\" title=\"Built for speed\" tone=\"invert\" width=\"wide\">\n  <div class=\"grid gap-6 md:grid-cols-3\"><!-- cards --></div>\n</Band>"
+    },
+    "page-hero": {
+      "name": "PageHero",
+      "description": "Opening band for inner pages: the page's only <h1>, eyebrow, lead, tone, size, and slots for breadcrumbs, content after the title and a wide-screen aside.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/PageHero.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use PageHero for inner pages that need breadcrumbs, buttons, a search form or an image; PageHeader is the plain version. Don't add another <h1>.",
+        "Put seo/Breadcrumbs in the breadcrumbs slot instead of building your own trail."
+      ],
+      "example": "---\nimport PageHero from '@/components/blocks/PageHero.astro';\nimport Breadcrumbs from '@/components/seo/Breadcrumbs.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<PageHero eyebrow=\"Services\" title=\"Family medicine\" lead=\"Care for every age, same-week appointments.\">\n  <Breadcrumbs slot=\"breadcrumbs\" items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />\n  <Button variant=\"brand\" size=\"lg\" href=\"/book\">Book a visit</Button>\n</PageHero>"
+    },
+    "cta-band": {
+      "name": "CtaBand",
+      "description": "Closing call-to-action panel with a heading, lead and your buttons, on a brand, invert or secondary tone.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/CtaBand.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use CtaBand to close a page with an action instead of a hand-built dark box; put Buttons in the default slot.",
+        "CTA (ui/marketing) is the older centered variant with logo and slots; use CtaBand for new pages."
+      ],
+      "example": "---\nimport CtaBand from '@/components/blocks/CtaBand.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<CtaBand title=\"Ready to start?\" lead=\"Set up takes five minutes.\" tone=\"brand\">\n  <Button size=\"lg\" href=\"/contact\">Get in touch</Button>\n</CtaBand>"
+    },
+    "faq": {
+      "name": "Faq",
+      "description": "Questions and answers as an accordion, stacked in a narrow band or split with the heading beside the answers, with FAQPage JSON-LD.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Faq.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "accordion"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Faq for question-and-answer content instead of Accordion plus hand-written FAQ structured data."
+      ],
+      "example": "---\nimport Faq from '@/components/blocks/Faq.astro';\n---\n\n<Faq\n  eyebrow=\"FAQ\"\n  title=\"Common questions\"\n  items={[\n    { question: 'Do you take walk-ins?', answer: 'Yes, every weekday morning.' },\n    { question: 'Is parking free?', answer: 'Yes, behind the building.' },\n  ]}\n/>"
+    },
+    "steps": {
+      "name": "Steps",
+      "description": "Numbered how-it-works steps in columns or a list, in its own band or bare inside another layout.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Steps.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Steps for any numbered process (how it works, your first visit) instead of a hand-numbered list."
+      ],
+      "example": "---\nimport Steps from '@/components/blocks/Steps.astro';\n---\n\n<Steps\n  title=\"How it works\"\n  items={[\n    { title: 'Book online', body: 'Pick a time that suits you.' },\n    { title: 'Visit us', body: 'Arrive ten minutes early.' },\n    { title: 'Follow up', body: 'Results in your inbox.' },\n  ]}\n/>"
+    },
+    "testimonials": {
+      "name": "Testimonials",
+      "description": "Customer quotes in a grid of cards with name, role, optional avatar and star rating.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Testimonials.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "card",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Testimonials for quotes and reviews instead of hand-built quote cards. Only publish real, permitted testimonials."
+      ],
+      "example": "---\nimport Testimonials from '@/components/blocks/Testimonials.astro';\n---\n\n<Testimonials\n  title=\"What customers say\"\n  items={[\n    { quote: 'Fast, friendly and on time.', name: 'Ana Ruiz', role: 'Patient since 2021', rating: 5 },\n    { quote: 'The best decision we made this year.', name: 'Sam Lee', role: 'Owner, Lee & Co' },\n  ]}\n/>"
+    },
+    "hours": {
+      "name": "Hours",
+      "description": "Opening hours table (days as row headers, times in tabular figures) with an optional note and per-row data attributes for a \"today\" highlight; in its own band or bare inside another layout.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Hours.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Hours for opening times instead of a hand-built table or list."
+      ],
+      "example": "---\nimport Hours from '@/components/blocks/Hours.astro';\n---\n\n<Hours\n  bare\n  rows={[\n    { days: 'Mon–Fri', time: '8:00–18:00' },\n    { days: 'Sat', time: '9:00–13:00' },\n  ]}\n  note=\"Closed on public holidays.\"\n/>"
+    },
+    "feature-grid": {
+      "name": "FeatureGrid",
+      "description": "Features in a 2, 3 or 4 column grid: icon, title and a line or two each, open or on cards; in its own band or bare.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/FeatureGrid.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "card",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use FeatureGrid for a set of features or services instead of hand-built icon cards."
+      ],
+      "example": "---\nimport FeatureGrid from '@/components/blocks/FeatureGrid.astro';\n---\n\n<FeatureGrid\n  eyebrow=\"Why this theme\"\n  title=\"Everything a site needs\"\n  items={[\n    { icon: 'zap', title: 'Fast by default', body: 'Static HTML, no client router.' },\n    { icon: 'globe', title: 'Every language', body: 'Translated URLs and hreflang.' },\n    { icon: 'shield-check', title: 'Strict CSP', body: 'Hash-based script policy.' },\n  ]}\n/>"
+    },
+    "feature-split": {
+      "name": "FeatureSplit",
+      "description": "One feature beside a picture: eyebrow, title, lead, checked points and buttons, with a MediaSlot or your own media; reverse alternates sides.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/FeatureSplit.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "media-slot",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use FeatureSplit for a text-and-image row instead of a hand-built two-column grid; alternate reverse for a feature tour."
+      ],
+      "example": "---\nimport FeatureSplit from '@/components/blocks/FeatureSplit.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<FeatureSplit\n  eyebrow=\"Themes\"\n  title=\"Change the whole look in one file\"\n  lead=\"Semantic tokens feed every component.\"\n  points={['Light and dark', 'OKLCH colours', 'One brand hue']}\n  photo=\"theme-preview\"\n  alt=\"The theme editor\"\n>\n  <Button href=\"/docs/themes\">Read the guide</Button>\n</FeatureSplit>"
+    },
+    "pricing": {
+      "name": "Pricing",
+      "description": "Plans side by side: name, price, description, included features and a button, with one plan highlighted and an optional badge.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Pricing.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "badge",
+          "card",
+          "button",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Pricing for plan cards instead of hand-built price cards. Prices are display text (\"$29\", \"Free\")."
+      ],
+      "example": "---\nimport Pricing from '@/components/blocks/Pricing.astro';\n---\n\n<Pricing\n  title=\"Simple pricing\"\n  plans={[\n    { name: 'Starter', price: '$0', period: '/ month', features: ['1 site', 'Community support'], cta: { label: 'Start free', href: '/signup' } },\n    { name: 'Pro', price: '$29', period: '/ month', features: ['10 sites', 'Email support'], cta: { label: 'Go Pro', href: '/signup?plan=pro' }, highlighted: true, badge: 'Most popular' },\n  ]}\n  note=\"Prices exclude tax.\"\n/>"
+    },
+    "logo-cloud": {
+      "name": "LogoCloud",
+      "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/LogoCloud.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use LogoCloud for \"trusted by\" logos instead of a hand-built image row."
+      ],
+      "example": "---\nimport LogoCloud from '@/components/blocks/LogoCloud.astro';\nimport acme from '@/assets/logos/acme.svg';\n---\n\n<LogoCloud\n  label=\"Trusted by teams at\"\n  logos={[\n    { name: 'Acme', src: acme },\n    { name: 'Globex', src: '/logos/globex.svg', href: 'https://example.com' },\n  ]}\n/>"
+    },
+    "stats-band": {
+      "name": "StatsBand",
+      "description": "A band of headline numbers, set large over their labels or as StatCards with icons and trends.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/StatsBand.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "stat-card"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use StatsBand for a row of headline figures; use StatCard alone for a single metric in a dashboard."
+      ],
+      "example": "---\nimport StatsBand from '@/components/blocks/StatsBand.astro';\n---\n\n<StatsBand\n  tone=\"secondary\"\n  stats={[\n    { value: '100', label: 'Lighthouse performance' },\n    { value: '0 KB', label: 'JavaScript by default' },\n    { value: '3', label: 'Languages out of the box' },\n  ]}\n/>"
+    },
+    "contact-section": {
+      "name": "ContactSection",
+      "description": "Heading and ways to reach you (icon, label, linked value) beside ContactForm on a card; extra content such as Hours in the default slot.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/ContactSection.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "contact-form",
+          "card",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use ContactSection for a contact page or band instead of placing ContactForm beside hand-built details."
+      ],
+      "example": "---\nimport ContactSection from '@/components/blocks/ContactSection.astro';\n---\n\n<ContactSection\n  eyebrow=\"Contact\"\n  title=\"Talk to a person\"\n  lead=\"We answer within a day.\"\n  details={[\n    { icon: 'mail', label: 'Email', value: 'hello@example.com', href: 'mailto:hello@example.com' },\n    { icon: 'phone', label: 'Phone', value: '+1 555 0100', href: 'tel:+15550100' },\n    { icon: 'map-pin', label: 'Office', value: '12 Main St, Dallas' },\n  ]}\n/>"
+    },
+    "timeline": {
+      "name": "Timeline",
+      "description": "Dated events down a line (history, milestones): date, title and an optional line each; in its own band or bare.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Timeline.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Timeline for dated events in order; use Steps for a numbered process."
+      ],
+      "example": "---\nimport Timeline from '@/components/blocks/Timeline.astro';\n---\n\n<Timeline\n  title=\"Our story\"\n  items={[\n    { date: '2021', title: 'Founded in Dallas', body: 'Two people and a client list.' },\n    { date: '2024', title: 'Version 1.0' },\n    { date: '2026', title: 'Version 2.6', body: 'Page sections and every Lucide icon.' },\n  ]}\n/>"
+    },
+    "team": {
+      "name": "Team",
+      "description": "People in a grid: portrait (MediaSlot or placeholder), name, role, an optional line and icon links.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Team.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "media-slot",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Team for staff, providers or speakers instead of hand-built profile cards."
+      ],
+      "example": "---\nimport Team from '@/components/blocks/Team.astro';\n---\n\n<Team\n  title=\"Meet the team\"\n  people={[\n    { name: 'Ana Ruiz', role: 'Founder', photo: 'ana', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }] },\n    { name: 'Sam Lee', role: 'Designer' },\n  ]}\n/>"
+    },
+    "breadcrumbs": {
+      "name": "Breadcrumbs",
+      "description": "Breadcrumb trail with BreadcrumbList structured data; an item without href is the current page.",
+      "category": "seo",
+      "files": [
+        "src/components/seo/Breadcrumbs.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Breadcrumbs for any page trail, e.g. in PageHero's breadcrumbs slot, instead of a hand-built list and hand-written BreadcrumbList data."
+      ],
+      "example": "---\nimport Breadcrumbs from '@/components/seo/Breadcrumbs.astro';\n---\n\n<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: 'Hello world' }]} />"
     }
   }
 }

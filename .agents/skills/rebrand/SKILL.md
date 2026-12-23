@@ -37,7 +37,7 @@ What doesn't change:
 The mark is the wordmark in the header (`mark` in `src/config/site.config.ts`, `am/` in the demo); the site has no logo file. On hover it unfolds into the name when each letter before the slash is the first letter of a word of `name`, as many letters as words (`src/components/site/Nav.astro`); otherwise it stays as it is. It also shows in the footer and on the share images and covers, and in the About page's hero when there's no photo.
 
 1. Ask the owner for their mark, and set `mark`.
-2. `public/favicon.svg` draws the demo's `am/` as text on an ink square: put the new mark in its `<text>`, or replace the file with the owner's own favicon.
+2. `public/favicon.svg` draws the demo's `am/` as text on an ink square: put the new mark in its `<text>`, or replace the file with the owner's own favicon. The four files in `src/assets/branding/` (`logomark.svg`, `logomark-dark.svg`, `logo-full.svg`, `logo-full-dark.svg`) draw the same mark for Velocity's `Logo`, which the `Header` and `Footer` samples on `/components` show: change them the same way, or put the owner's logo files there.
 
 ## The name
 

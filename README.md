@@ -63,7 +63,7 @@ The theme opens in dark mode, and visitors can switch to light mode with the but
 - **Blog:** posts in Markdown or MDX, with a table of contents, search (Pagefind), a category filter, related posts and a reading time. Each post gets a card picture with an icon and a short phrase, made at build time, so posts don't need images. Posts in the Performance category are emerald, the others the brand colour.
 - **Contact:** a form that sends the message to your email through [Resend](https://resend.com).
 - **Newsletter:** a signup under every post, with a confirmation email before an address is added.
-- **Components page:** `/components` shows the 46 design-system components that come with the theme, live, with their code. `showcase = false` in `theme.config.ts` keeps it off your published site; you still see it in `pnpm dev`.
+- **Components page:** `/components` shows all 70 components that come with the theme (the design-system components, the page parts and the page sections), live, with their code: a search by name, an index beside the page that lights up the one in view, and Preview and Code tabs. `showcase = false` in `theme.config.ts` keeps it off your published site; you still see it in `pnpm dev`.
 - **Share images:** every page gets its own picture for social media, made at build time.
 - **For search engines and AI assistants:** a sitemap, an RSS feed, structured data and `llms.txt`.
 - **Fonts:** Outfit, Archivo and IBM Plex Mono, served by the website itself.

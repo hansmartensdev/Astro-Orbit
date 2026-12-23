@@ -190,6 +190,11 @@ const nl: Dictionary = {
       carousel: 'carrousel',
       slide: 'dia',
     },
+    sections: {
+      rating: 'Beoordeeld met {rating} van 5',
+      day: 'Dag',
+      hours: 'Openingstijden',
+    },
     media: {
       photo: 'Foto',
       placeholder: 'Plek voor een afbeelding: {name}',
