@@ -62,7 +62,7 @@ The live examples on `/components` are left out of the heading and link checks: 
 | `src/config/theme.config.ts` | The owner's texts and choices: `language`, `brandColor`, `darkOnly`, `showcase`, `home`, `about`, `pages`, `signOff`, `newsletter`, `footer`. Components read from it. |
 | `src/config/site.config.ts` | The owner's name, mark, email, location, WhatsApp link, social links and the site's description. |
 | `src/config/nav.config.ts`, `footer.config.ts` | The menu and the footer's columns. |
-| `src/config/services.config.ts` | The services on the homepage: rows that open one at a time (`Services.astro`). `show: false` removes them. |
+| `src/config/services.config.ts` | The services on the homepage: rows that open one at a time (`Services.astro`); while a row above folds away, the opened row's title stays in its place, and its text then scrolls into view if it runs below the screen. `show: false` removes them. |
 | `src/i18n/` | The theme's own words: one dictionary per language (`en.ts`, `es.ts`, `fr.ts`, `nl.ts`) and the privacy page per language in `privacy/`. `index.ts` has `t`, `lang`, `formatDate`, `upper`, `readingMinutes` and Velocity's `useTranslations`/`getLocale`. |
 | `src/content/blog/<language>/` | Blog posts (`.md` or `.mdx`), in the folder of the site's language. |
 | `src/content/work/` | Projects, one file each; pictures in `src/assets/work/`. |
