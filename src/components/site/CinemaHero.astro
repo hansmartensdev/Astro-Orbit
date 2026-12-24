@@ -284,11 +284,23 @@ import { upper } from '@/i18n';
     background: linear-gradient(to bottom, rgb(12 10 20 / 0.55), rgb(12 10 20 / 0) 26%);
   }
 
+  /* A wide photo on a wide screen: the line goes under the title on the
+     left, over the shaded part, rather than on the right, where the person
+     in the photo usually is. */
+  @media (min-width: 801px) and (orientation: landscape) and (min-height: 501px), (min-width: 1101px) and (min-height: 501px) {
+    .cin:not(.cin--portrait):has(.cin__picture--photo) .cin__desc {
+      grid-column: 1;
+      grid-row: auto;
+      max-width: 46ch;
+      margin: 24px 0 0;
+    }
+  }
+
   /* A wide photo on a wide screen runs behind the text on the left: a soft
      shade from the left keeps the small label and the title readable over
      a bright part of the photo (4.5:1 for the label), and leaves the right,
      where a person usually is, as it is. */
-  @media (min-width: 801px) and (orientation: landscape), (min-width: 1101px) {
+  @media (min-width: 801px) and (orientation: landscape) and (min-height: 501px), (min-width: 1101px) and (min-height: 501px) {
     .cin:not(.cin--portrait) .cin__picture--photo::after {
       background:
         linear-gradient(to right, rgb(12 10 20 / 0.6), rgb(12 10 20 / 0.25) 38%, rgb(12 10 20 / 0) 60%),
@@ -298,7 +310,7 @@ import { upper } from '@/i18n';
 
   /* A portrait photo on a wide screen: on the right, full height, fading
      into the violet grid on its left; the text keeps to the left. */
-  @media (min-width: 801px) and (orientation: landscape), (min-width: 1101px) {
+  @media (min-width: 801px) and (orientation: landscape) and (min-height: 501px), (min-width: 1101px) and (min-height: 501px) {
     .cin--portrait .cin__photo {
       left: auto;
       width: min(52%, 900px);
@@ -454,7 +466,10 @@ import { upper } from '@/i18n';
     }
   }
 
-  @media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
+  /* The stacked layout: on a phone, on a tablet held upright, and on a
+     phone on its side (a landscape window up to 500px high), where the
+     wide layout's text would run over the picture. */
+  @media (max-width: 800px), (max-width: 1100px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
     .cin {
       min-height: 0;
       padding-top: 0;
@@ -492,6 +507,12 @@ import { upper } from '@/i18n';
       display: none;
     }
 
+    /* A photo starts under the nav, so its icons and links don't sit on
+       the photo (on a face, in a portrait). */
+    .cin__picture--photo {
+      margin-top: var(--sw-nav-h, 84px);
+    }
+
     .cin__body {
       grid-template-columns: minmax(0, 1fr);
       margin-top: -24px;
@@ -514,6 +535,14 @@ import { upper } from '@/i18n';
       background: var(--background);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
+    }
+  }
+
+  /* A phone on its side: the photo fills the first screen under the nav,
+     and the text follows below it. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .cin__picture--photo {
+      height: calc(100svh - var(--sw-nav-h, 84px));
     }
   }
 
