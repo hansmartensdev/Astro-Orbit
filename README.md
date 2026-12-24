@@ -57,7 +57,7 @@ The theme opens in dark mode, and visitors can switch to light mode with the but
 
 ## What's in it
 
-- **Homepage:** the 3D hero, the droplet's track and its card, your latest six projects, your services in rows that open one at a time, your latest four posts, and a sign-off with a contact button. The services are in `src/config/services.config.ts`; `show: false` there takes them off the homepage.
+- **Homepage:** the 3D hero, the droplet's track and its card, your latest six projects, your services in rows that open one at a time, what clients say (one quote at a time, with a button per project), your latest four posts, and a sign-off with a contact button. The services are in `src/config/services.config.ts`; `show: false` there takes them off the homepage. The quotes are `testimonials` in `src/config/theme.config.ts`, with `show: false` to take them off.
 - **About page:** a hero with your photo or your mark, your facts, the years of your work (they count up as they come into view), a few words on how you work, recent projects and the tools you use.
 - **Projects:** a page for each project, with a hero picture, sections of text beside pictures or videos, the stack, and the next project at the foot in one of two designs.
 - **Blog:** posts in Markdown or MDX, with a table of contents, search (Pagefind), a category filter, related posts and a reading time. Each post gets a card picture with an icon and a short phrase, made at build time, so posts don't need images. Posts in the Performance category are emerald, the others the brand colour.
@@ -102,7 +102,7 @@ The site runs at http://localhost:4321.
 The demo is filled in for a fictive designer, Alex Morgan. Two files make it yours:
 
 - **`src/config/site.config.ts`**: your name, your wordmark (`am/` in the demo, which unfolds into the name on hover), your email, location, WhatsApp link and social links.
-- **`src/config/theme.config.ts`**: every text a visitor reads that is about you: the homepage, the About page, the contact page, the page intros, the sign-off, the newsletter and the footer line. Also the language, the brand colour, dark mode only and the components page (`showcase`).
+- **`src/config/theme.config.ts`**: every text a visitor reads that is about you: the homepage, what clients say, the About page, the contact page, the page intros, the sign-off, the newsletter and the footer line. Also the language, the brand colour, dark mode only and the components page (`showcase`).
 
 Then:
 

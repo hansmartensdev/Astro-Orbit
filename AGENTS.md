@@ -59,7 +59,7 @@ The live examples on `/components` are left out of the heading and link checks: 
 
 | Path | What it holds |
 |------|---------------|
-| `src/config/theme.config.ts` | The owner's texts and choices: `language`, `brandColor`, `darkOnly`, `showcase`, `home`, `about`, `pages`, `signOff`, `newsletter`, `footer`. Components read from it. |
+| `src/config/theme.config.ts` | The owner's texts and choices: `language`, `brandColor`, `darkOnly`, `showcase`, `home`, `testimonials`, `about`, `pages`, `signOff`, `newsletter`, `footer`. Components read from it. |
 | `src/config/site.config.ts` | The owner's name, mark, email, location, WhatsApp link, social links and the site's description. |
 | `src/config/nav.config.ts`, `footer.config.ts` | The menu and the footer's columns. |
 | `src/config/services.config.ts` | The services on the homepage: rows that open one at a time (`Services.astro`); while a row above folds away, the opened row's title stays in its place, and its text then scrolls into view if it runs below the screen. `show: false` removes them. |
@@ -72,7 +72,7 @@ The live examples on `/components` are left out of the heading and link checks: 
 | `src/lib/brand.ts` | The brand colour's shades and the contrast-checked roles. |
 | `src/lib/post-tone.ts` | A post's colour by category: Performance is emerald. |
 | `src/lib/og.ts` | Share images and blog covers, made at build time. |
-| `src/components/sections/` | Homepage and page sections: Hero, Reel, WorkGrid, Services, FeaturedPosts, Ticker (the tools on About, one row running across the page, as on Astro Rocket), Cta (the sign-off). |
+| `src/components/sections/` | Homepage and page sections: Hero, Reel, WorkGrid, Services, Testimonials ("What clients say": one quote at a time on a dark panel, a button per project; `testimonials` in `theme.config.ts`, made-up quotes like Alex Morgan), FeaturedPosts, Ticker (the tools on About, one row running across the page, as on Astro Rocket), Cta (the sign-off). |
 | `src/components/site/` | Nav, Footer, `CinemaHero` (the hero of About, contact, projects, blog and posts), StatementCard (the droplet's card), the hero scene, buttons. |
 | `src/components/blog/` | The post hero, post cards, related posts, table of contents, newsletter signup. |
 | `src/components/ui/`, `src/components/patterns/`, `src/components/blocks/` | Velocity's design-system components and page sections (the 84 in `component-registry.json`, with a description and an example each). The files are Velocity's, unchanged, except these changes to carry over to a later version: `Progress` puts `aria-label` on the bar, `FormField` takes an `id` for its label, the toast's notifications area has `role="region"`, `CodeBlock` writes each row on one line (no empty lines in `<pre>`), `TerminalDemo` types Orbit's own setup, and, for the `/components` page, `headingLevel` on `PageHeader` and `PageHero`, `schema` on `Breadcrumbs` and `preview` on `ConsentBanner`. |
