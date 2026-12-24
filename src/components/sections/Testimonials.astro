@@ -3,8 +3,9 @@
  * Testimonials: "What clients say"
  *
  * One quote at a time, large, on a dark panel with a violet glow (dark in
- * both modes, like the heroes: .hero-ink). Under it, the client's name and
- * a button per quote, labelled with the project it's about.
+ * both modes, like the heroes: .hero-ink; in dark mode with a faint edge).
+ * Under it, the client's name and a button per quote, labelled with the
+ * project it's about.
  *
  * The buttons are a tab list: click, or the arrow keys, Home and End, show
  * another quote; nothing switches on its own. Without the script every
@@ -114,6 +115,11 @@ const quotes = section.quotes.map((q, i) => {
     background:
       radial-gradient(90% 120% at 88% 0%, color-mix(in oklab, var(--orbit-fill) 42%, transparent), transparent 62%),
       var(--background);
+  }
+  /* In dark mode the panel is the same near-black as the page, so a faint
+     edge in the theme's border colour shows its shape. */
+  :global(.dark) .tq {
+    box-shadow: inset 0 0 0 1px var(--border);
   }
 
   /* Without the script: every quote, one under another. */
