@@ -121,10 +121,21 @@
 }
 
 @layer base {
-  /* clip, not hidden — "hidden" would make body a scroll container and break
-     the sticky service cards. */
+  /* The page never scrolls sideways. A few parts are wider than a phone's
+     screen on purpose (the running row of tools, the sign-off's faint mark)
+     and are cut off at their own frame's edge; Safari on a phone doesn't
+     always cut off a moving part, and then the whole page slid left and
+     right under a finger, so html is clipped too. clip, not hidden —
+     "hidden" would make a scroll container and break the sticky parts. */
+  html,
   body {
     overflow-x: clip;
+  }
+
+  /* A long file name or command in a post's running text breaks onto the
+     next line rather than pushing a small phone's page wider. */
+  .prose :not(pre) > code {
+    overflow-wrap: anywhere;
   }
 
   /* Plain text links dim on hover. Cards and buttons opt out — they carry
