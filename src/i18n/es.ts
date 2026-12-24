@@ -178,6 +178,7 @@ const es: Dictionary = {
 
   ui: {
     a11y: {
+      toggleTheme: "Cambiar entre modo claro y oscuro",
       togglePassword: 'Mostrar u ocultar la contraseña',
       loading: 'Cargando',
       close: 'Cerrar',
@@ -191,6 +192,12 @@ const es: Dictionary = {
       slides: 'Diapositivas',
       carousel: 'carrusel',
       slide: 'diapositiva',
+    },
+    form: {
+      noResults: "Sin resultados",
+      chooseOption: "Elige una opción de la lista.",
+      showOptions: "Mostrar opciones",
+      validation: { required: "Elige al menos una." },
     },
     sections: {
       rating: 'Valoración: {rating} de 5',

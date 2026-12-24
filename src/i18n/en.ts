@@ -185,6 +185,7 @@ const en = {
    *  useTranslations(getLocale(Astro)). {name} is filled in by them. */
   ui: {
     a11y: {
+      toggleTheme: "Switch between light and dark mode",
       togglePassword: 'Toggle password visibility',
       loading: 'Loading',
       close: 'Close',
@@ -198,6 +199,12 @@ const en = {
       slides: 'Slides',
       carousel: 'carousel',
       slide: 'slide',
+    },
+    form: {
+      noResults: "No results",
+      chooseOption: "Choose an option from the list.",
+      showOptions: "Show options",
+      validation: { required: "Choose at least one." },
     },
     sections: {
       rating: 'Rated {rating} out of 5',
