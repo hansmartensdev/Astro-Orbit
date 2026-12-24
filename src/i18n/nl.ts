@@ -176,6 +176,7 @@ const nl: Dictionary = {
 
   ui: {
     a11y: {
+      toggleTheme: "Wisselen tussen lichte en donkere modus",
       togglePassword: 'Wachtwoord tonen of verbergen',
       loading: 'Laden',
       close: 'Sluiten',
@@ -189,6 +190,12 @@ const nl: Dictionary = {
       slides: "Dia's",
       carousel: 'carrousel',
       slide: 'dia',
+    },
+    form: {
+      noResults: "Geen resultaten",
+      chooseOption: "Kies een optie uit de lijst.",
+      showOptions: "Opties tonen",
+      validation: { required: "Kies er minstens één." },
     },
     sections: {
       rating: 'Beoordeeld met {rating} van 5',

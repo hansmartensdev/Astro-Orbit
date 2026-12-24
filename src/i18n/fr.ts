@@ -183,6 +183,7 @@ const fr: Dictionary = {
 
   ui: {
     a11y: {
+      toggleTheme: "Basculer entre le mode clair et le mode sombre",
       togglePassword: 'Afficher ou masquer le mot de passe',
       loading: 'Chargement',
       close: 'Fermer',
@@ -196,6 +197,12 @@ const fr: Dictionary = {
       slides: 'Diapositives',
       carousel: 'carrousel',
       slide: 'diapositive',
+    },
+    form: {
+      noResults: "Aucun résultat",
+      chooseOption: "Choisissez une option dans la liste.",
+      showOptions: "Afficher les options",
+      validation: { required: "Choisissez-en au moins une." },
     },
     sections: {
       rating: 'Note : {rating} sur 5',
